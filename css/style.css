@@ -4664,46 +4664,71 @@ CART DRAWER & OVERLAY
 
   /* 7. FOOTER 2-COLUMN BALANCED MOBILE GRID */
   .footer-grid-opulent {
+    display: grid !important;
     grid-template-columns: 1fr 1fr !important;
-    gap: 30px 20px !important;
-    padding: 40px 0 30px !important;
+    gap: 32px 20px !important;
+    padding: 40px 16px 30px !important;
   }
-  .footer-brand-col {
+  .brand-col-refined {
     grid-column: 1 / -1 !important;
     text-align: center !important;
-    margin-bottom: 10px !important;
-  }
-  .footer-brand-col .brand-identity-footer {
     display: flex !important;
     flex-direction: column !important;
     align-items: center !important;
-    justify-content: center !important;
-    margin-bottom: 12px !important;
+    padding-bottom: 24px !important;
+    margin-bottom: 8px !important;
+    border-bottom: 1px solid rgba(212, 175, 55, 0.15) !important;
   }
-  .footer-brand-col .brand-crest-mini {
+  .brand-col-refined .brand-crest-mini {
     margin: 0 auto 10px !important;
   }
-  .footer-brand-col .brand-desc {
-    max-width: 320px !important;
-    margin: 0 auto 16px !important;
-    font-size: 0.80rem !important;
+  .brand-col-refined .brand-name-mini {
+    font-size: 1.35rem !important;
+    letter-spacing: 0.22em !important;
+    margin-bottom: 2px !important;
+    text-align: center !important;
   }
-  .footer-social-links {
+  .brand-col-refined .brand-sub-mini {
+    font-size: 0.54rem !important;
+    letter-spacing: 0.20em !important;
+    margin-bottom: 12px !important;
+    text-align: center !important;
+  }
+  .brand-col-refined .footer-mission-text {
+    max-width: 330px !important;
+    font-size: 0.80rem !important;
+    line-height: 1.6 !important;
+    margin: 0 auto 16px !important;
+    text-align: center !important;
+    color: var(--text-secondary) !important;
+  }
+  .brand-col-refined .footer-social-icons-refined {
+    display: flex !important;
     justify-content: center !important;
+    gap: 14px !important;
+    margin: 0 auto !important;
   }
   .f-col-title {
-    font-size: 0.85rem !important;
+    font-size: 0.82rem !important;
+    letter-spacing: 0.14em !important;
     margin-bottom: 14px !important;
+    padding-bottom: 8px !important;
+  }
+  .f-col-title::after {
+    width: 22px !important;
+  }
+  .f-links-list {
+    gap: 10px !important;
   }
   .f-links-list li {
-    margin-bottom: 8px !important;
+    margin-bottom: 0 !important;
   }
   .f-links-list a {
-    font-size: 0.75rem !important;
+    font-size: 0.76rem !important;
     line-height: 1.35 !important;
   }
   .salon-address-block p {
-    font-size: 0.75rem !important;
+    font-size: 0.74rem !important;
     line-height: 1.4 !important;
     margin-bottom: 6px !important;
   }
