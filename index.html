@@ -1,0 +1,1517 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ORVÉLLE — Maison de Parfum | Haute Parfumerie & Extrait de Parfum</title>
+  <meta name="description" content="Discover ORVÉLLE Maison de Parfum. Rare artisanal fragrances, 35% Extrait de Parfum concentrations, and timeless olfactory presence crafted from the world's most precious botanicals and aged agarwoods.">
+  
+  <!-- Favicon using brand logo -->
+  <link rel="icon" type="image/jpeg" href="assets/images/brandlogo.jpg">
+  
+  <!-- Google Fonts: High-end luxury typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400;1,500&family=Montserrat:wght@200;300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Custom Luxury Stylesheet -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="luxury-theme">
+
+  <!-- =======================================================================
+       1. TOP ANNOUNCEMENT BAR
+       ======================================================================= -->
+  <div class="top-announcement">
+    <div class="container announcement-inner">
+      <div class="announcement-left">
+        <div class="lovers-counter">
+          <div class="avatar-stack">
+            <span class="avatar-circle"><i class="fa-solid fa-user"></i></span>
+            <span class="avatar-circle"><i class="fa-solid fa-user"></i></span>
+            <span class="avatar-circle"><i class="fa-solid fa-user"></i></span>
+          </div>
+          <span class="lovers-text"><strong>10,000+</strong> Fragrance Connoisseurs Worldwide</span>
+        </div>
+      </div>
+      
+      <div class="announcement-center">
+        <div class="announcement-track">
+          <span><i class="fa-solid fa-gem gold-spark"></i> THE CONNOISSEUR'S PRIVILEGE: BUY 2, RECEIVE 1 COMPLIMENTARY FLACON</span>
+          <span class="sep">•</span>
+          <span><i class="fa-solid fa-van-shuttle"></i> COMPLIMENTARY WHITE-GLOVE EXPRESS DISPATCH OVER $200</span>
+          <span class="sep">•</span>
+          <span><i class="fa-solid fa-sparkles"></i> 2 BESPOKE 2ML DISCOVERY VIALS WITH EVERY ORDER</span>
+        </div>
+      </div>
+
+      <div class="announcement-right">
+        <!-- Currency Dropdown -->
+        <div class="currency-dropdown">
+          <button id="currencyBtn" class="currency-btn" aria-label="Select Currency">
+            <span id="currentCurrency">USD ($)</span> <i class="fa-solid fa-chevron-down"></i>
+          </button>
+          <ul id="currencyMenu" class="currency-menu">
+            <li data-curr="USD" class="active">USD ($) &bull; United States</li>
+            <li data-curr="EUR">EUR (&euro;) &bull; European Union</li>
+            <li data-curr="GBP">GBP (&pound;) &bull; United Kingdom</li>
+            <li data-curr="AED">AED (د.إ) &bull; United Arab Emirates</li>
+            <li data-curr="INR">INR (&#8377;) &bull; India</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =======================================================================
+       2. MAIN LUXURY NAVIGATION HEADER
+       ======================================================================= -->
+  <header id="mainHeader" class="main-header">
+    <div class="container header-container">
+      <!-- Left: Sovereign Brand Wordmark & Seal -->
+      <a href="#" class="brand-identity">
+        <div class="brand-crest-wrap">
+          <img src="assets/images/brandlogo.jpg" alt="ORVÉLLE Gold Seal" class="crest-img">
+        </div>
+        <div class="brand-text-block">
+          <span class="brand-name">ORVÉLLE</span>
+          <span class="brand-sub">MAISON DE PARFUM</span>
+        </div>
+      </a>
+
+      <!-- Center: Clean Primary Navigation -->
+      <nav class="nav-desktop nav-center">
+        <ul>
+          <li><a href="#collections" class="nav-link">The Anthology</a></li>
+          <li><a href="#sprayExperience" class="nav-link">The Mist Ritual</a></li>
+          <li><a href="#occasions" class="nav-link">Curated Lines</a></li>
+          <li><a href="#scentFinder" class="nav-link highlight-link"><i class="fa-regular fa-compass"></i> Scent Quiz</a></li>
+          <li><a href="#layering" class="nav-link">Layering</a></li>
+          <li><a href="#atelier" class="nav-link">L'Atelier</a></li>
+          <li><a href="#concierge" class="nav-link">Concierge</a></li>
+        </ul>
+      </nav>
+
+      <!-- Right: Actions & Cart -->
+      <div class="header-actions">
+        <a href="#trioOffer" class="offer-pill header-offer-pill"><i class="fa-solid fa-gift"></i> Buy 2 Get 1</a>
+        
+        <!-- Ambient Atelier Audio Toggle -->
+        <button id="ambienceBtn" class="action-btn ambience-btn" title="Toggle Atelier Ambience Sound" aria-label="Toggle ambient sound">
+          <i class="fa-solid fa-volume-xmark" id="ambienceIcon"></i>
+          <span class="tooltip-text">Atelier Audio</span>
+        </button>
+
+        <!-- Instant Search -->
+        <button id="searchTriggerBtn" class="action-btn" title="Search Fragrances" aria-label="Search Fragrances">
+          <i class="fa-solid fa-magnifying-glass"></i>
+        </button>
+
+        <!-- Shopping Bag Trigger -->
+        <button id="cartDrawerBtn" class="action-btn cart-btn" title="Shopping Bag" aria-label="Shopping Cart">
+          <i class="fa-solid fa-bag-shopping"></i>
+          <span id="cartCountBadge" class="cart-badge">0</span>
+        </button>
+
+        <!-- Mobile Menu Toggle Button -->
+        <button class="mobile-toggle" id="mobileMenuBtn" aria-label="Open Navigation Menu">
+          <span class="bar"></span>
+          <span class="bar"></span>
+          <span class="bar"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer Menu -->
+  <div id="mobileDrawer" class="mobile-drawer">
+    <div class="mobile-drawer-header">
+      <div class="mobile-brand">
+        <img src="assets/images/brandlogo.jpg" alt="ORVÉLLE Logo" class="mobile-logo-img">
+        <span class="brand-name">ORVÉLLE</span>
+      </div>
+      <button id="closeMobileDrawer" class="close-btn" aria-label="Close Mobile Navigation">&times;</button>
+    </div>
+    <ul class="mobile-nav-links">
+      <li><a href="#hero" class="mobile-link"><i class="fa-solid fa-crown"></i> The Maison</a></li>
+      <li><a href="#collections" class="mobile-link"><i class="fa-solid fa-flask"></i> The Flacon Anthology</a></li>
+      <li><a href="#sprayExperience" class="mobile-link"><i class="fa-solid fa-cloud"></i> The Mist Ritual</a></li>
+      <li><a href="#occasions" class="mobile-link"><i class="fa-solid fa-layer-group"></i> Curated Lines</a></li>
+      <li><a href="#trioOffer" class="mobile-link"><i class="fa-solid fa-gift"></i> Buy 2 Get 1 Trio</a></li>
+      <li><a href="#scentFinder" class="mobile-link"><i class="fa-solid fa-compass"></i> Scent Quiz</a></li>
+      <li><a href="#layering" class="mobile-link"><i class="fa-solid fa-wand-magic-sparkles"></i> Layering Ritual</a></li>
+      <li><a href="#atelier" class="mobile-link"><i class="fa-solid fa-building-columns"></i> L'Atelier</a></li>
+      <li><a href="#concierge" class="mobile-link"><i class="fa-solid fa-phone"></i> Private Concierge</a></li>
+    </ul>
+    <div class="mobile-drawer-footer">
+      <p class="tagline">"More Than a Fragrance, A Presence."</p>
+      <div class="mobile-socials">
+        <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+        <a href="#" aria-label="Pinterest"><i class="fa-brands fa-pinterest"></i></a>
+        <a href="#" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+      </div>
+    </div>
+  </div>
+  <div id="backdropOverlay" class="backdrop-overlay"></div>
+
+  <!-- Instant Search Modal -->
+  <div id="searchModal" class="search-modal">
+    <div class="search-modal-inner">
+      <button id="closeSearchModal" class="close-btn" aria-label="Close Search">&times;</button>
+      <div class="search-input-box">
+        <i class="fa-solid fa-magnifying-glass search-icon"></i>
+        <input type="text" id="fragranceSearchInput" placeholder="Search by note, family, mood (e.g. Oud, Saffron, Fresh, Vanilla)..." autocomplete="off" aria-label="Search Fragrances">
+      </div>
+      <div id="searchResultsGrid" class="search-results-grid"></div>
+    </div>
+  </div>
+
+  <main>
+    <!-- =======================================================================
+         3. HERO SECTION: "THE ART OF INVISIBLE LUXURY" (FULL-BLEED CINEMATIC)
+         ======================================================================= -->
+    <section id="hero" class="hero-section hero-cinematic-section">
+      <!-- Full-Bleed Rotating Bottle Video Background -->
+      <div class="hero-cinematic-bg">
+        <video id="heroRotatingVideo" class="hero-cinematic-video" autoplay loop muted playsinline preload="auto" poster="assets/images/perfumeshowcase_f0.jpg">
+          <source src="assets/video/perfumeshowcase.mp4" type="video/mp4">
+        </video>
+        <div class="hero-cinematic-overlay"></div>
+      </div>
+
+      <!-- Hero Content: Left-Aligned Editorial Typography Exactly Like Reference -->
+      <div class="container hero-editorial-container">
+        <div class="hero-editorial-content">
+          <h1 class="hero-heroic-title animate-fade">
+            THE ART OF<br>
+            <span class="heroic-serif-highlight">INVISIBLE LUXURY</span>
+          </h1>
+
+          <p class="hero-heroic-sub animate-fade">
+            A fragrance that leaves a presence
+          </p>
+
+          <div class="hero-heroic-actions animate-fade">
+            <a href="#collections" class="btn-heroic-discover">
+              DISCOVER THE COLLECTION
+            </a>
+            <a href="#scentFinder" class="btn-heroic-secondary">
+              <i class="fa-solid fa-compass"></i> Scent Finder
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Flacon Hotspot Pin (+) directly on rotating bottle -->
+      <div class="hero-flacon-hotspot-wrap" id="heroFlaconHotspot">
+        <button class="hero-hotspot-pin-btn" id="heroHotspotBtn" aria-label="Explore Glory Oud Details" title="Explore Flacon Architecture">
+          <i class="fa-solid fa-plus"></i>
+        </button>
+        <div class="hero-hotspot-popover" id="heroHotspotPopover">
+          <div class="popover-header">
+            <span class="popover-badge">MAISON FLAGSHIP RESERVE</span>
+            <button class="popover-close" id="closeHeroPopover" aria-label="Close Popover">&times;</button>
+          </div>
+          <h4 class="popover-title">Glory Oud &bull; 35% Extrait</h4>
+          <p class="popover-tagline">"Liquid gold, wild Cambodian agarwood &amp; Bulgarian Damask rose."</p>
+          <div class="popover-metrics">
+            <span><i class="fa-solid fa-clock"></i> 18+ Hours</span>
+            <span><i class="fa-solid fa-gem"></i> Hand-Carved Crystal</span>
+            <span><i class="fa-solid fa-crown"></i> 24K Gold Collar</span>
+          </div>
+          <div class="popover-actions">
+            <button class="btn btn-sm btn-luxury-gold" onclick="addToCart('glory-oud', '30ml', 1); openCart();">
+              <i class="fa-solid fa-bag-shopping"></i> Add to Bag ($185)
+            </button>
+            <button class="btn btn-sm btn-luxury-outline" onclick="openProductModal('glory-oud')">
+              Inspect Flacon
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Minimalist Bottom Proof Strip -->
+      <div class="hero-proof-strip">
+        <div class="container hero-proof-inner">
+          <div class="proof-metric">
+            <span class="p-num">35%</span>
+            <span class="p-txt">Pure Extrait Oil</span>
+          </div>
+          <div class="p-divider"></div>
+          <div class="proof-metric">
+            <span class="p-num">18+ Hr</span>
+            <span class="p-txt">Tested Longevity</span>
+          </div>
+          <div class="p-divider"></div>
+          <div class="proof-metric">
+            <span class="p-num">3 Lunar</span>
+            <span class="p-txt">Cycles Maceration</span>
+          </div>
+          <div class="p-divider"></div>
+          <div class="proof-metric">
+            <span class="p-num">100%</span>
+            <span class="p-txt">Artisanal Vegan</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Quality & Trust Strip (Idea1 Reference) -->
+    <div class="trust-strip">
+      <div class="container trust-strip-inner">
+        <div class="trust-item">
+          <div class="trust-icon"><i class="fa-solid fa-mortar-pestle"></i></div>
+          <div class="trust-info">
+            <h4>HANDCRAFTED FORMULA</h4>
+            <p>Macerated for 90 days in Grasse</p>
+          </div>
+        </div>
+        <div class="trust-item">
+          <div class="trust-icon"><i class="fa-solid fa-gem"></i></div>
+          <div class="trust-info">
+            <h4>LUXURY PACKAGING</h4>
+            <p>Custom velvet casket &amp; wax seal</p>
+          </div>
+        </div>
+        <div class="trust-item">
+          <div class="trust-icon"><i class="fa-solid fa-clock"></i></div>
+          <div class="trust-info">
+            <h4>EVERLASTING SILLAGE</h4>
+            <p>Guaranteed 14-18+ hours persistence</p>
+          </div>
+        </div>
+        <div class="trust-item">
+          <div class="trust-icon"><i class="fa-solid fa-earth-americas"></i></div>
+          <div class="trust-info">
+            <h4>WHITE-GLOVE DISPATCH</h4>
+            <p>Insured priority delivery in 120 countries</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- =======================================================================
+         4. THE ATOMIZER MIST RITUAL: FULL-BLEED AUTOSPRAY CINEMATIC
+         ======================================================================= -->
+    <section id="sprayExperience" class="spray-cinematic-section">
+      <!-- Full-Bleed Autospraying Flacon Video Background -->
+      <div class="spray-cinematic-bg">
+        <video id="sprayAutoplayVideo" class="spray-cinematic-video" autoplay loop muted playsinline preload="auto">
+          <source src="assets/video/spray.mp4" type="video/mp4">
+        </video>
+        <div class="spray-cinematic-overlay"></div>
+      </div>
+
+      <!-- Left Column: Story & 3-Stage Dispersion Timeline -->
+      <div class="container spray-editorial-container">
+        <div class="spray-editorial-content">
+          <span class="section-subtitle">THE SENSORY DISPERSION RITUAL</span>
+          <h2 class="spray-cinematic-title">
+            THE MICRO-AEROSOL<br>
+            <span class="gold-gradient-text italic-serif">Atomizer Cloud</span>
+          </h2>
+          
+          <p class="spray-cinematic-lead">
+            A true haute fragrance should never squirt or puddle. The ORVÉLLE custom golden nozzle pulverizes each precious droplet into millions of microscopic fragrant aerosols.
+          </p>
+
+          <!-- 3-Stage Dispersion Timeline -->
+          <div class="dispersion-timeline">
+            <div class="dispersion-stage">
+              <div class="stage-time">01 &bull; 00 to 30 SECONDS</div>
+              <h4>Aerosolized Top Opening</h4>
+              <p>Volatile top notes of rare Persian saffron and Calabrian bergamot flash-evaporate, announcing your entry into any room.</p>
+            </div>
+
+            <div class="dispersion-stage">
+              <div class="stage-time">02 &bull; 30 MIN TO 4 HOURS</div>
+              <h4>The 4-Foot Sensory Halo</h4>
+              <p>Heart resins of aged Cambodian oud and Bulgarian damask rose bond to skin proteins, radiating a magnetic scent trail.</p>
+            </div>
+
+            <div class="dispersion-stage">
+              <div class="stage-time">03 &bull; 4 TO 18+ HOURS</div>
+              <h4>Everlasting Second-Skin Intimacy</h4>
+              <p>Dense fossilized amber, smoked cedarwood, and velvet musks anchor to the wearer through dawn.</p>
+            </div>
+          </div>
+
+          <div class="spray-action-buttons">
+            <a href="#collections" class="btn btn-luxury-gold">Shop Extrait Flacons</a>
+            <a href="#trioOffer" class="btn btn-luxury-outline">Curate Your 3-Bottle Vault</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         6. CURATED SCENT FAMILIES BY OCCASION (Idea3 Reference)
+         ======================================================================= -->
+    <section id="occasions" class="occasions-section">
+      <div class="container">
+        <div class="text-center section-header-block">
+          <span class="section-subtitle">OLFACTORY WARDROBES</span>
+          <h2 class="section-title">A Fragrance for <span class="gold-gradient-text italic-serif">Every Side of You</span></h2>
+          <p class="section-desc">
+            Whether greeting the sunrise, closing an international acquisition, or celebrating under midnight chandeliers, select the mood tailored to your moment.
+          </p>
+        </div>
+
+        <div class="occasions-grid">
+          <!-- 1. Day / Fresh -->
+          <div class="occasion-card" onclick="filterByFamily('fresh')">
+            <div class="occ-badge">DAY OCCASIONS</div>
+            <div class="occ-img-wrap">
+              <img src="assets/bottles_transparent/ice-breeze.png" alt="Day Collection">
+            </div>
+            <div class="occ-content">
+              <h3>Fresh &amp; Uplifting</h3>
+              <p>Glacial sea minerals, frozen mint, sunlit Italian citrus, and ozone. Clean, invigorating daytime poise.</p>
+              <div class="occ-footer">
+                <span class="occ-count">5 Formulations</span>
+                <span class="occ-link">Explore Line <i class="fa-solid fa-arrow-right"></i></span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 2. Evening / Bold -->
+          <div class="occasion-card" onclick="filterByFamily('oud')">
+            <div class="occ-badge">EVENING GALA</div>
+            <div class="occ-img-wrap">
+              <img src="assets/bottles_transparent/glory-oud.png" alt="Evening Collection">
+            </div>
+            <div class="occ-content">
+              <h3>Bold &amp; Magnetic</h3>
+              <p>Royal Cambodian agarwoods, smoked leather, dark amber resin, and Persian saffron for gala sovereignty.</p>
+              <div class="occ-footer">
+                <span class="occ-count">5 Formulations</span>
+                <span class="occ-link">Explore Line <i class="fa-solid fa-arrow-right"></i></span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3. Signature / Versatile -->
+          <div class="occasion-card" onclick="filterByFamily('signature')">
+            <div class="occ-badge">ALL-DAY ICON</div>
+            <div class="occ-img-wrap">
+              <img src="assets/bottles_transparent/creed-aventus.png" alt="Signature Collection">
+            </div>
+            <div class="occ-content">
+              <h3>Timeless &amp; Versatile</h3>
+              <p>French smoky fruits, birch tar, clean white musks, and grey ambergris for executive authority.</p>
+              <div class="occ-footer">
+                <span class="occ-count">4 Formulations</span>
+                <span class="occ-link">Explore Line <i class="fa-solid fa-arrow-right"></i></span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 4. Spiced / Sensual -->
+          <div class="occasion-card" onclick="filterByFamily('oriental')">
+            <div class="occ-badge">PRIVATE RESERVE</div>
+            <div class="occ-img-wrap">
+              <img src="assets/bottles_transparent/dubai-gold.png" alt="Limited Reserve">
+            </div>
+            <div class="occ-content">
+              <h3>Spiced &amp; Sensual</h3>
+              <p>24K golden resins, Mexican honeyed tobacco, dark plum liqueur, and bourbon vanilla elixirs.</p>
+              <div class="occ-footer">
+                <span class="occ-count">6 Formulations</span>
+                <span class="occ-link">Explore Line <i class="fa-solid fa-arrow-right"></i></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         7. THE FLACON ANTHOLOGY: COMPLETE 20-PRODUCT CATALOG (PINNED HORIZONTAL SCROLL)
+         ======================================================================= -->
+    <section id="collections" class="collections-section">
+      <div class="anthology-pinned-section">
+        <div class="anthology-sticky-viewport">
+        <div class="container anthology-container">
+          <div class="collection-header text-center">
+            <span class="section-subtitle">HAUTE COLLECTION DE MAISON</span>
+            <h2 class="section-title">The Flacon <span class="gold-gradient-text italic-serif">Anthology</span></h2>
+            <p class="section-desc">
+              Explore 20 signature creations crafted for kings, visionaries, and discerning connoisseurs. Filter by your preferred olfactory family or gender presence.
+            </p>
+
+            <!-- Category Filter Tabs -->
+            <div class="filter-tabs-wrap">
+              <button class="filter-tab active" data-filter="all">All Masterpieces (20)</button>
+              <button class="filter-tab" data-filter="oud"><i class="fa-solid fa-tree"></i> Royal Ouds &amp; Woods</button>
+              <button class="filter-tab" data-filter="oriental"><i class="fa-solid fa-fire-flame-curved"></i> Oriental &amp; Spiced</button>
+              <button class="filter-tab" data-filter="fresh"><i class="fa-solid fa-water"></i> Fresh Aquatic &amp; Citrus</button>
+              <button class="filter-tab" data-filter="floral"><i class="fa-solid fa-seedling"></i> Floral &amp; Sweet</button>
+              <button class="filter-tab" data-filter="signature"><i class="fa-solid fa-crown"></i> Signature Reserve</button>
+            </div>
+          </div>
+
+          <!-- Products Carousel Controls & Track -->
+          <div class="anthology-carousel-wrap">
+            <button id="anthologyPrevBtn" class="carousel-nav-btn prev-btn" aria-label="Previous Fragrances">
+              <i class="fa-solid fa-chevron-left"></i>
+            </button>
+            
+            <div id="productsGrid" class="products-grid anthology-scroll-track"></div>
+            
+            <button id="anthologyNextBtn" class="carousel-nav-btn next-btn" aria-label="Next Fragrances">
+              <i class="fa-solid fa-chevron-right"></i>
+            </button>
+          </div>
+
+          <!-- Live Pinned Scroll Progress Indicator -->
+          <div class="anthology-scroll-indicator-wrap">
+            <div class="scroll-status-text">
+              <span id="anthologyCurrentIndex">01</span> / <span id="anthologyTotalCount">20</span> FLACONS &bull; <span class="scroll-guide-label">SCROLL TO DISCOVER ALL FLACONS</span>
+            </div>
+            <div class="anthology-scroll-progress-track">
+              <div id="anthologyScrollProgressBar" class="anthology-scroll-progress-fill"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- End Pinned Scroll Viewport -->
+      </div>
+      <!-- End anthology-pinned-section -->
+      <div class="container anthology-banner-container">
+        <div class="all-perfumes-banner">
+          <div class="banner-preview-img">
+            <img src="assets/images/perfumes.png" alt="ORVÉLLE Full Masterpiece Anthology Lineup">
+          </div>
+          <div class="banner-info">
+            <span class="badge-gold">THE COMPLETE ANTHOLOGY</span>
+            <h3>Hand-Numbered Flacons Crafted Without Compromise</h3>
+            <p>
+              From the glacial azure waves of <em>Ice Breeze</em> to the majestic royal smoke of <em>Glory Oud</em> and <em>Mexican Tobacco</em>, every flacon is hand-inspected, labeled with gilded foil, and certified by our Parisian nose.
+            </p>
+            <div class="banner-btns">
+              <button class="btn btn-luxury-gold" onclick="openScentFinder()"><i class="fa-regular fa-compass"></i> Let The Quiz Match You</button>
+              <a href="#trioOffer" class="btn btn-luxury-outline"><i class="fa-solid fa-gift"></i> Build Buy-2-Get-1 Trio</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         8. SPECIAL EXCLUSIVE OFFER: BUY 2 GET 1 FREE TRIO (Idea1 Reference)
+         ======================================================================= -->
+    <section id="trioOffer" class="trio-offer-section">
+      <div class="offer-bg-banner" style="background-image: url('assets/images/offer_banner.jpg');"></div>
+      <div class="container trio-container">
+        <div class="trio-badge"><i class="fa-solid fa-star"></i> THE CONNOISSEUR'S TRIO PRIVILEGE</div>
+        <h2 class="trio-title">Buy 2 Flacons, <span class="gold-gradient-text italic-serif">Receive the 3rd Free</span></h2>
+        <p class="trio-subtitle">
+          Curate your personal triumvirate of scents: a daytime signature, an evening statement, and a ceremonial extrait. The lowest priced flacon is automatically complimentary.
+        </p>
+
+        <!-- Interactive 3-Bottle Bundle Builder -->
+        <div class="bundle-builder-card">
+          <div class="bundle-slots">
+            <!-- Slot 1 (Paid) -->
+            <div class="bundle-slot active" id="bundleSlot1" data-slot="1">
+              <div class="slot-badge">FLACON 1 (PURCHASED)</div>
+              <div class="slot-image-wrap">
+                <img id="slotImg1" src="assets/bottles_transparent/glory-oud.png" alt="Flacon 1">
+              </div>
+              <h4 id="slotTitle1">Glory Oud</h4>
+              <span id="slotPrice1" class="slot-price">$185</span>
+              <button class="change-slot-btn" onclick="openSlotPicker(1)">Change Scent</button>
+            </div>
+
+            <div class="bundle-plus">+</div>
+
+            <!-- Slot 2 (Paid) -->
+            <div class="bundle-slot active" id="bundleSlot2" data-slot="2">
+              <div class="slot-badge">FLACON 2 (PURCHASED)</div>
+              <div class="slot-image-wrap">
+                <img id="slotImg2" src="assets/bottles_transparent/ice-breeze.png" alt="Flacon 2">
+              </div>
+              <h4 id="slotTitle2">Ice Breeze</h4>
+              <span id="slotPrice2" class="slot-price">$165</span>
+              <button class="change-slot-btn" onclick="openSlotPicker(2)">Change Scent</button>
+            </div>
+
+            <div class="bundle-plus">+</div>
+
+            <!-- Slot 3 (COMPLIMENTARY) -->
+            <div class="bundle-slot free-slot active" id="bundleSlot3" data-slot="3">
+              <div class="slot-badge free-badge"><i class="fa-solid fa-gift"></i> FLACON 3 (COMPLIMENTARY)</div>
+              <div class="slot-image-wrap">
+                <img id="slotImg3" src="assets/bottles_transparent/dubai-gold.png" alt="Flacon 3">
+              </div>
+              <h4 id="slotTitle3">Dubai Gold</h4>
+              <span id="slotPrice3" class="slot-price free-strikethrough"><del>$210</del> <strong>FREE ($0.00)</strong></span>
+              <button class="change-slot-btn" onclick="openSlotPicker(3)">Change Free Scent</button>
+            </div>
+          </div>
+
+          <!-- Bundle Summary Bar -->
+          <div class="bundle-checkout-bar">
+            <div class="bundle-pricing">
+              <span class="bundle-sub">Bespoke 3-Flacon Presentation Box</span>
+              <div class="bundle-math">
+                <span class="old-total" id="bundleOriginalTotal">$560</span>
+                <span class="new-total" id="bundleDiscountedTotal">$350</span>
+                <span class="save-tag">YOU SAVE $210</span>
+              </div>
+            </div>
+            <button class="btn btn-luxury-gold btn-bundle-add" id="addBundleToBagBtn">
+              <i class="fa-solid fa-bag-shopping"></i> Add Curated Trio to Bag
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         9. INTERACTIVE SCENT FINDER QUIZ
+         ======================================================================= -->
+    <section id="scentFinder" class="scent-finder-section">
+      <div class="container">
+        <div class="quiz-wrapper">
+          <div class="quiz-header text-center">
+            <span class="section-subtitle">THE ORVÉLLE OLFACTORY CONSULTANT</span>
+            <h2 class="section-title">Discover Your <span class="gold-gradient-text italic-serif">Signature Aura</span></h2>
+            <p class="section-desc">
+              Answer 3 brief questions crafted by our master perfumers to match your presence, chemistry, and desires with the perfect ORVÉLLE extrait.
+            </p>
+          </div>
+
+          <div class="quiz-box" id="quizBox">
+            <!-- Progress Bar -->
+            <div class="quiz-progress-bar">
+              <div class="progress-step active" data-step="1"><span>01</span> Aura</div>
+              <div class="progress-line"></div>
+              <div class="progress-step" data-step="2"><span>02</span> Occasion</div>
+              <div class="progress-line"></div>
+              <div class="progress-step" data-step="3"><span>03</span> Notes</div>
+            </div>
+
+            <!-- Step 1: Aura & Mood -->
+            <div class="quiz-step active" id="quizStep1">
+              <h3 class="quiz-question">What aura or presence do you desire to emanate?</h3>
+              <div class="quiz-options-grid">
+                <div class="quiz-card" data-val="regal">
+                  <div class="card-icon"><i class="fa-solid fa-crown"></i></div>
+                  <h4>Regal &amp; Commanding</h4>
+                  <p>Aristocratic poise, smoky agarwoods, opulent saffron, and magnetic authority.</p>
+                </div>
+                <div class="quiz-card" data-val="sensual">
+                  <div class="card-icon"><i class="fa-solid fa-heart"></i></div>
+                  <h4>Sensual &amp; Enigmatic</h4>
+                  <p>Hypnotic dark vanilla, velvety damask rose, warm honeyed amber, and seductive whispers.</p>
+                </div>
+                <div class="quiz-card" data-val="fresh">
+                  <div class="card-icon"><i class="fa-solid fa-wind"></i></div>
+                  <h4>Crystalline &amp; Fresh</h4>
+                  <p>Glacial mountain breezes, crisp Mediterranean sea salt, crushed mint, and vibrant bergamot.</p>
+                </div>
+                <div class="quiz-card" data-val="confident">
+                  <div class="card-icon"><i class="fa-solid fa-bolt"></i></div>
+                  <h4>Charismatic &amp; Bold</h4>
+                  <p>Electrifying modern woods, smoky fruits, blackcurrant, and room-filling sillage.</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Step 2: Occasion -->
+            <div class="quiz-step" id="quizStep2">
+              <h3 class="quiz-question">When will this fragrance accompany you?</h3>
+              <div class="quiz-options-grid">
+                <div class="quiz-card" data-val="evening">
+                  <div class="card-icon"><i class="fa-solid fa-moon"></i></div>
+                  <h4>Evening Galas &amp; Soir&eacute;es</h4>
+                  <p>Candlelit dinners, red carpets, exclusive opera evenings, and midnight rendezvous.</p>
+                </div>
+                <div class="quiz-card" data-val="daily">
+                  <div class="card-icon"><i class="fa-solid fa-sun"></i></div>
+                  <h4>Daily Executive Poise</h4>
+                  <p>High-stakes boardrooms, art gallery previews, and effortless daytime prestige.</p>
+                </div>
+                <div class="quiz-card" data-val="date">
+                  <div class="card-icon"><i class="fa-solid fa-champagne-glasses"></i></div>
+                  <h4>Intimate Moments</h4>
+                  <p>Close encounters, romantic getaways, cashmere embraces, and lingering memories.</p>
+                </div>
+                <div class="quiz-card" data-val="gala">
+                  <div class="card-icon"><i class="fa-solid fa-gem"></i></div>
+                  <h4>Coronations &amp; Milestones</h4>
+                  <p>Once-in-a-lifetime celebrations where you must be the most unforgettable figure in the room.</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Step 3: Note Preference -->
+            <div class="quiz-step" id="quizStep3">
+              <h3 class="quiz-question">Which sensory note profile speaks to your soul?</h3>
+              <div class="quiz-options-grid">
+                <div class="quiz-card" data-val="oud">
+                  <div class="card-icon"><i class="fa-solid fa-tree"></i></div>
+                  <h4>Aged Agarwood &amp; Resins</h4>
+                  <p>Deep Cambodian oud, cedarwood smoke, burning incense, and rich ambergris.</p>
+                </div>
+                <div class="quiz-card" data-val="oriental">
+                  <div class="card-icon"><i class="fa-solid fa-pepper-hot"></i></div>
+                  <h4>Spices, Honey &amp; Tobacco</h4>
+                  <p>Cured tobacco leaves, bourbon vanilla, cinnamon bark, cardamom, and tonka bean.</p>
+                </div>
+                <div class="quiz-card" data-val="fresh">
+                  <div class="card-icon"><i class="fa-solid fa-droplet"></i></div>
+                  <h4>Aquatics, Citrus &amp; Ozone</h4>
+                  <p>Calabrian bergamot, neroli, sea-salt spray, and crystalline white musk.</p>
+                </div>
+                <div class="quiz-card" data-val="floral">
+                  <div class="card-icon"><i class="fa-solid fa-spa"></i></div>
+                  <h4>Night-Blooming Florals</h4>
+                  <p>Bulgarian rose, white gardenia, jasmine sambac, and candied fruit accents.</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Quiz Result Card -->
+            <div class="quiz-result" id="quizResult" style="display: none;">
+              <div class="result-badge"><i class="fa-solid fa-sparkles"></i> YOUR BESPOKE OLFACTORY MATCH</div>
+              <h3 class="result-match-score">98% Affinity Match</h3>
+              
+              <div class="result-card-inner">
+                <div class="result-bottle">
+                  <img id="resultBottleImg" src="assets/bottles_transparent/glory-oud.png" alt="Matched Flacon">
+                </div>
+                <div class="result-details">
+                  <span id="resultCategory" class="result-cat">Royal Ouds &amp; Woods</span>
+                  <h2 id="resultName" class="result-title">Glory Oud</h2>
+                  <p id="resultTagline" class="result-tagline">"The Crown Jewel of Royal Cambodian Agarwood"</p>
+                  
+                  <div class="result-pyramid">
+                    <div class="p-row"><strong>Top:</strong> <span id="resultTop">Golden Saffron, Bergamot Calabra</span></div>
+                    <div class="p-row"><strong>Heart:</strong> <span id="resultHeart">Aged Cambodian Oud, Damask Rose</span></div>
+                    <div class="p-row"><strong>Base:</strong> <span id="resultBase">Golden Amber, Smoked Cedar, Benzoin</span></div>
+                  </div>
+
+                  <div class="result-actions">
+                    <button class="btn btn-luxury-gold" id="resultAddToCartBtn">
+                      <i class="fa-solid fa-bag-shopping"></i> Add to Bag ($185)
+                    </button>
+                    <button class="btn btn-luxury-outline" id="retakeQuizBtn">
+                      <i class="fa-solid fa-arrow-rotate-left"></i> Retake Consultation
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         10. CRAFTED FROM THE RAREST NOTES & 4-STEP PROTOCOL (Idea1 Reference)
+         ======================================================================= -->
+    <section id="notesPyramid" class="notes-section">
+      <div class="container">
+        <div class="notes-header text-center">
+          <span class="section-subtitle">FRAGRANCE NOTES OF NOBILITY</span>
+          <h2 class="section-title">Crafted from the <span class="gold-gradient-text italic-serif">Rarest Notes</span></h2>
+          <p class="section-desc">
+            Sourced ethically from wild-harvested reserves, our master perfumers reject synthetic substitutes in favor of pure natural essences. Click any note to reveal its formulations.
+          </p>
+        </div>
+
+        <div class="notes-showcase-grid">
+          <!-- Note 1: Oud Wood -->
+          <div class="note-card" onclick="filterByNote('oud')">
+            <div class="note-img-orb">
+              <img src="assets/images/note_oud.png" alt="Oud Wood">
+            </div>
+            <h3 class="note-name">Cambodian Oud</h3>
+            <span class="note-quality">Warm, Smoky &amp; Resinous</span>
+            <p class="note-description">
+              Wild-harvested in Pursat from 30-year resinous Aquilaria heartwood. Revered since antiquity as liquid gold.
+            </p>
+            <span class="note-view-link">View Oud Fragrances <i class="fa-solid fa-arrow-right"></i></span>
+          </div>
+
+          <!-- Note 2: Black Rose -->
+          <div class="note-card" onclick="filterByNote('rose')">
+            <div class="note-img-orb">
+              <img src="assets/images/note_rose.png" alt="Halfeti Black Rose">
+            </div>
+            <h3 class="note-name">Halfeti Black Rose</h3>
+            <span class="note-quality">Mysterious, Velvety &amp; Noble</span>
+            <p class="note-description">
+              Picked at first dawn on the banks of the Euphrates river before the sunlight dissipates its deep velvet nectar.
+            </p>
+            <span class="note-view-link">View Floral Fragrances <i class="fa-solid fa-arrow-right"></i></span>
+          </div>
+
+          <!-- Note 3: Amber Resin -->
+          <div class="note-card" onclick="filterByNote('amber')">
+            <div class="note-img-orb">
+              <img src="assets/images/note_amber.png" alt="Amber Resin">
+            </div>
+            <h3 class="note-name">Fossilized Amber</h3>
+            <span class="note-quality">Sensual, Golden &amp; Enveloping</span>
+            <p class="note-description">
+              Decades-aged golden tree sap infused with Tahitian vanilla tears and benzoin, radiating an hypnotic skin warmth.
+            </p>
+            <span class="note-view-link">View Amber Fragrances <i class="fa-solid fa-arrow-right"></i></span>
+          </div>
+        </div>
+
+        <!-- The Maison Protocol: 4 Steps (Idea1 Reference) -->
+        <div class="process-strip">
+          <div class="text-center process-title">
+            <span class="section-subtitle">THE MAISON PROTOCOL</span>
+            <h3>Your Signature Scent in 4 Steps</h3>
+          </div>
+          <div class="process-steps-grid">
+            <div class="p-step">
+              <div class="p-icon"><i class="fa-solid fa-magnifying-glass-arrow-right"></i></div>
+              <h4>01. Discover</h4>
+              <p>Explore our 20-flacon anthology or take the master consultation quiz.</p>
+            </div>
+            <div class="p-connector"></div>
+            <div class="p-step">
+              <div class="p-icon"><i class="fa-solid fa-flask"></i></div>
+              <h4>02. Select</h4>
+              <p>Choose your flacon size and select two complimentary 2ml test vials.</p>
+            </div>
+            <div class="p-connector"></div>
+            <div class="p-step">
+              <div class="p-icon"><i class="fa-solid fa-credit-card"></i></div>
+              <h4>03. Order</h4>
+              <p>Encrypted multi-currency checkout with insured worldwide courier dispatch.</p>
+            </div>
+            <div class="p-connector"></div>
+            <div class="p-step">
+              <div class="p-icon"><i class="fa-solid fa-gift"></i></div>
+              <h4>04. Unwrap</h4>
+              <p>Unbox pure luxury encased in velvet caskets, satin ribbons, and 24K wax seals.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         11. BESPOKE FRAGRANCE LAYERING & SILLAGE RITUAL
+         ======================================================================= -->
+    <section id="layering" class="layering-section">
+      <div class="container">
+        <div class="layering-card">
+          <div class="layering-content">
+            <span class="section-subtitle">MASTER PERFUMER TECHNIQUE</span>
+            <h2 class="section-title">The Art of <span class="gold-gradient-text italic-serif">Fragrance Layering</span></h2>
+            <p class="layering-lead">
+              Our 35% Extraits are formulated with molecular harmony, allowing connoisseurs to layer contrasting bases and top coats to synthesize a scent signature no one else on earth wears.
+            </p>
+
+            <div class="layering-recipes-grid">
+              <!-- Recipe 1 -->
+              <div class="recipe-card">
+                <div class="recipe-tag">ROYAL CONTRAST</div>
+                <h4>Glory Oud + Ice Breeze</h4>
+                <p>Apply 2 sprays of Glory Oud as the warm smoky agarwood foundation. Mist 1 spray of Ice Breeze across pulse points for a frosty citrus shockwave opening.</p>
+                <div class="recipe-effect"><strong>Aura Result:</strong> Aristocratic, Fresh-Spicy, Enigmatic</div>
+              </div>
+
+              <!-- Recipe 2 -->
+              <div class="recipe-card">
+                <div class="recipe-tag">GOLDEN SEDUCTION</div>
+                <h4>Dubai Gold + Mexican Tobacco</h4>
+                <p>Layer Dubai Gold's honeyed saffron base with Mexican Tobacco's cured leaf and bourbon vanilla for an intoxicating black-tie evening magnet.</p>
+                <div class="recipe-effect"><strong>Aura Result:</strong> Hypnotic, Warm, Decadent</div>
+              </div>
+            </div>
+
+            <!-- Pulse Point Application Guide -->
+            <div class="pulse-points-bar">
+              <div class="p-item"><i class="fa-solid fa-circle-dot"></i> Carotid Pulse (Neck)</div>
+              <div class="p-item"><i class="fa-solid fa-circle-dot"></i> Clavicle Hollow</div>
+              <div class="p-item"><i class="fa-solid fa-circle-dot"></i> Inner Wrists</div>
+              <div class="p-item"><i class="fa-solid fa-circle-dot"></i> Behind the Ears</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         12. EDITORIAL ATELIER & PHILOSOPHY (Idea3 & Idea4 Reference)
+         ======================================================================= -->
+    <section id="atelier" class="atelier-section">
+      <div class="container">
+        <div class="atelier-grid">
+          <div class="atelier-img-wrap">
+            <img src="assets/images/editorial_model.jpg" alt="The Art of Olfactory Memory &bull; More than a fragrance, a feeling." class="atelier-hero-img">
+          </div>
+          <div class="atelier-text-content">
+            <span class="section-subtitle">OUR ATELIER PHILOSOPHY</span>
+            <h2 class="section-title">Moments <span class="gold-gradient-text italic-serif">Made Deeper</span></h2>
+            <p class="atelier-p">
+              In an era dominated by mass-produced fragrances that evaporate before noon, ORVÉLLE was founded upon an uncompromising decree: <em>true luxury commands presence</em>.
+            </p>
+            <p class="atelier-p">
+              Each formulation undergoes slow maceration for three full lunar cycles in temperature-regulated subterranean vaults before being hand-bottled in Murano-inspired flint glass. We do not design scents for the crowd; we craft invisible crowns for those who lead them.
+            </p>
+
+            <div class="atelier-quotes-grid">
+              <div class="a-stat">
+                <span class="a-num">3 Lunar Cycles</span>
+                <span class="a-lbl">Subterranean Maceration</span>
+              </div>
+              <div class="a-stat">
+                <span class="a-num">100% Vegan</span>
+                <span class="a-lbl">Cruelty-Free Botanicals</span>
+              </div>
+              <div class="a-stat">
+                <span class="a-num">Grasse &bull; Dubai</span>
+                <span class="a-lbl">Dual Atelier Heritage</span>
+              </div>
+            </div>
+
+            <div class="atelier-signature">
+              <span class="founder-title">Master Perfumer &amp; Nose</span>
+              <span class="founder-name">ORVÉLLE MAISON DE PARFUM</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         13. CLIENTELE PRAISE & TESTIMONIALS (AUTO-SCROLLING MARQUEE)
+         ======================================================================= -->
+    <section class="testimonials-section">
+      <div class="container">
+        <div class="test-header text-center">
+          <span class="section-subtitle">PRAISE FROM CONNOISSEURS</span>
+          <h2 class="section-title">Words from Our <span class="gold-gradient-text italic-serif">Fragrance Lovers</span></h2>
+          <div class="stars-aggregate">
+            <div class="gold-stars">
+              <i class="fa-solid fa-star"></i>
+              <i class="fa-solid fa-star"></i>
+              <i class="fa-solid fa-star"></i>
+              <i class="fa-solid fa-star"></i>
+              <i class="fa-solid fa-star"></i>
+            </div>
+            <span>4.98 / 5.0 Rating Across 10,000+ Bottles Dispatched</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Auto-Scrolling Testimonials Marquee Track -->
+      <div class="testimonials-marquee-wrapper" id="testimonialsWrapper">
+        <div class="testimonials-marquee-track" id="testimonialsTrack">
+          <!-- Review 1: Sophia L. (Paris) -->
+          <div class="test-card">
+            <div class="test-rating">
+              <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+            </div>
+            <p class="test-quote">
+              "ORVÉLLE Glory Oud has completely changed how I experience fragrance. Absolutely luxurious! I applied two sprays in the morning, attended an all-day conference, and at 11 PM dinner colleagues were still asking what bespoke scent I had on."
+            </p>
+            <div class="test-author">
+              <div class="author-avatar"><i class="fa-solid fa-user-tie"></i></div>
+              <div class="author-info">
+                <h4>Sophia L.</h4>
+                <span class="author-scent"><i class="fa-solid fa-circle-check"></i> Verified Buyer &bull; Paris &bull; Glory Oud 50ml</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Review 2: James R. (London) -->
+          <div class="test-card">
+            <div class="test-rating">
+              <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+            </div>
+            <p class="test-quote">
+              "Long lasting, rich, and simply unforgettable. My go-to scent for every occasion. Dubai Gold and Mexican Tobacco are my holy grails now. The unboxing alone feels like opening high jewelry in a Paris salon."
+            </p>
+            <div class="test-author">
+              <div class="author-avatar"><i class="fa-solid fa-user-astronaut"></i></div>
+              <div class="author-info">
+                <h4>James R.</h4>
+                <span class="author-scent"><i class="fa-solid fa-circle-check"></i> Verified Buyer &bull; London &bull; Dubai Gold &amp; Ice Breeze</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Review 3: Isabella M. (New York) -->
+          <div class="test-card">
+            <div class="test-rating">
+              <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+            </div>
+            <p class="test-quote">
+              "The packaging, the scent, the experience&mdash;everything is pure perfection. Creed Aventus and Dubai Bombshell have garnered me more compliments than perfumes three times their price."
+            </p>
+            <div class="test-author">
+              <div class="author-avatar"><i class="fa-solid fa-crown"></i></div>
+              <div class="author-info">
+                <h4>Isabella M.</h4>
+                <span class="author-scent"><i class="fa-solid fa-circle-check"></i> Verified Buyer &bull; New York &bull; Creed Aventus 100ml</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Review 4: Sheikh Hamdan A. (Dubai) -->
+          <div class="test-card">
+            <div class="test-rating">
+              <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+            </div>
+            <p class="test-quote">
+              "Authentic wild agarwood distillation of royal caliber. Grand Oud Marquise has the exact depth and resinous complexity I expect from bespoke master perfumers in the Gulf. Magnificent."
+            </p>
+            <div class="test-author">
+              <div class="author-avatar"><i class="fa-solid fa-shield-halved"></i></div>
+              <div class="author-info">
+                <h4>Sheikh Hamdan A.</h4>
+                <span class="author-scent"><i class="fa-solid fa-circle-check"></i> Verified Collector &bull; Dubai &bull; Grand Oud Marquise</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Review 5: Elena Rostova (Milan) -->
+          <div class="test-card">
+            <div class="test-rating">
+              <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+            </div>
+            <p class="test-quote">
+              "Poison Wine is dark, seductive, and extraordinarily narcotic. It commands attention without shouting. Wore it to La Scala opera house and received three inquiries from strangers before intermission."
+            </p>
+            <div class="test-author">
+              <div class="author-avatar"><i class="fa-solid fa-gem"></i></div>
+              <div class="author-info">
+                <h4>Elena Rostova</h4>
+                <span class="author-scent"><i class="fa-solid fa-circle-check"></i> Verified Buyer &bull; Milan &bull; Poison Wine 50ml</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Review 6: Lord Alistair S. (Edinburgh) -->
+          <div class="test-card">
+            <div class="test-rating">
+              <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+            </div>
+            <p class="test-quote">
+              "Tobacco Vanille Reserve is a masterpiece of smoked woods and bourbon sweetness. The 35% extrait concentration is indisputable&mdash;it lingers gracefully into the next day on woolen tweeds."
+            </p>
+            <div class="test-author">
+              <div class="author-avatar"><i class="fa-solid fa-feather"></i></div>
+              <div class="author-info">
+                <h4>Lord Alistair S.</h4>
+                <span class="author-scent"><i class="fa-solid fa-circle-check"></i> Verified Connoisseur &bull; Edinburgh &bull; Tobacco Vanille</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Review 7: Camille B. (Grasse) -->
+          <div class="test-card">
+            <div class="test-rating">
+              <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+            </div>
+            <p class="test-quote">
+              "Being born in Grasse, I am naturally critical of modern perfumes. ORVÉLLE honors true artisanal distillation. The ultrasonic mist atomizer dispenses a cloud so fine it settles like invisible silk."
+            </p>
+            <div class="test-author">
+              <div class="author-avatar"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+              <div class="author-info">
+                <h4>Camille B.</h4>
+                <span class="author-scent"><i class="fa-solid fa-circle-check"></i> Verified Buyer &bull; Grasse &bull; Sultana Rose Noire</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- DUPLICATE SET FOR INFINITE SEAMLESS LOOP -->
+          <div class="test-card" aria-hidden="true">
+            <div class="test-rating">
+              <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+            </div>
+            <p class="test-quote">
+              "ORVÉLLE Glory Oud has completely changed how I experience fragrance. Absolutely luxurious! I applied two sprays in the morning, attended an all-day conference, and at 11 PM dinner colleagues were still asking what bespoke scent I had on."
+            </p>
+            <div class="test-author">
+              <div class="author-avatar"><i class="fa-solid fa-user-tie"></i></div>
+              <div class="author-info">
+                <h4>Sophia L.</h4>
+                <span class="author-scent"><i class="fa-solid fa-circle-check"></i> Verified Buyer &bull; Paris &bull; Glory Oud 50ml</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="test-card" aria-hidden="true">
+            <div class="test-rating">
+              <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+            </div>
+            <p class="test-quote">
+              "Long lasting, rich, and simply unforgettable. My go-to scent for every occasion. Dubai Gold and Mexican Tobacco are my holy grails now. The unboxing alone feels like opening high jewelry in a Paris salon."
+            </p>
+            <div class="test-author">
+              <div class="author-avatar"><i class="fa-solid fa-user-astronaut"></i></div>
+              <div class="author-info">
+                <h4>James R.</h4>
+                <span class="author-scent"><i class="fa-solid fa-circle-check"></i> Verified Buyer &bull; London &bull; Dubai Gold &amp; Ice Breeze</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="test-card" aria-hidden="true">
+            <div class="test-rating">
+              <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+            </div>
+            <p class="test-quote">
+              "The packaging, the scent, the experience&mdash;everything is pure perfection. Creed Aventus and Dubai Bombshell have garnered me more compliments than perfumes three times their price."
+            </p>
+            <div class="test-author">
+              <div class="author-avatar"><i class="fa-solid fa-crown"></i></div>
+              <div class="author-info">
+                <h4>Isabella M.</h4>
+                <span class="author-scent"><i class="fa-solid fa-circle-check"></i> Verified Buyer &bull; New York &bull; Creed Aventus 100ml</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         14. PRIVATE BOUTIQUES & CONCIERGE APPOINTMENTS
+         ======================================================================= -->
+    <section id="concierge" class="concierge-section">
+      <div class="container">
+        <div class="concierge-box">
+          <div class="concierge-info">
+            <span class="section-subtitle">PRIVATE APPOINTMENTS</span>
+            <h2 class="section-title">The Maison <span class="gold-gradient-text italic-serif">Private Concierge</span></h2>
+            <p>
+              Experience private olfactory consultations in our flagship salons or schedule an in-suite bespoke sampling appointment with an ORVÉLLE master perfumer.
+            </p>
+
+            <div class="boutique-addresses">
+              <div class="b-city">
+                <h5><i class="fa-solid fa-location-dot"></i> Paris Flagship</h5>
+                <p>26 Place Vend&ocirc;me, 75001 Paris, France</p>
+              </div>
+              <div class="b-city">
+                <h5><i class="fa-solid fa-location-dot"></i> Dubai Salon</h5>
+                <p>The Dubai Mall, Fashion Avenue Level 2, UAE</p>
+              </div>
+              <div class="b-city">
+                <h5><i class="fa-solid fa-location-dot"></i> New York Suite</h5>
+                <p>767 Fifth Avenue, New York, NY 10153</p>
+              </div>
+            </div>
+
+            <div class="concierge-direct-contact">
+              <span><i class="fa-solid fa-phone"></i> +33 1 42 68 00 00</span>
+              <span class="contact-bullet">&bull;</span>
+              <span><i class="fa-solid fa-envelope"></i> concierge@orvelle-parfums.com</span>
+            </div>
+          </div>
+
+          <div class="concierge-form-wrap">
+            <h4>Request Private Consultation</h4>
+            <form onsubmit="event.preventDefault(); alert('Your private concierge request has been prioritized. An ORVÉLLE specialist will contact you within 2 hours.');">
+              <div class="form-row">
+                <input type="text" placeholder="Full Name" required aria-label="Full Name">
+                <input type="email" placeholder="Direct Email" required aria-label="Email Address">
+              </div>
+              <div class="form-row">
+                <select aria-label="Select Salon Location">
+                  <option>Place Vendôme, Paris</option>
+                  <option>Fashion Avenue, Dubai</option>
+                  <option>Fifth Avenue, New York</option>
+                  <option>Virtual Olfactory Consultation</option>
+                </select>
+                <input type="date" aria-label="Consultation Date">
+              </div>
+              <textarea placeholder="Desired olfactory focus or private requests..." rows="3"></textarea>
+              <button type="submit" class="btn btn-luxury-gold btn-block">
+                <i class="fa-solid fa-calendar-check"></i> Confirm Concierge Booking
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =======================================================================
+       15. LUXURY SHOPPING BAG DRAWER
+       ======================================================================= -->
+  <div id="cartDrawer" class="cart-drawer">
+    <div class="cart-drawer-header">
+      <div class="cart-title-wrap">
+        <i class="fa-solid fa-bag-shopping gold-icon"></i>
+        <h3>Your Fragrance Bag (<span id="cartItemCount">0</span>)</h3>
+      </div>
+      <button id="closeCartDrawer" class="close-btn" aria-label="Close Cart">&times;</button>
+    </div>
+
+    <!-- Free Delivery Progress Bar -->
+    <div class="free-shipping-meter">
+      <p id="freeShippingNotice">Add $55.00 more for Free Worldwide Priority Delivery</p>
+      <div class="shipping-bar-bg">
+        <div id="shippingProgress" class="shipping-progress" style="width: 60%;"></div>
+      </div>
+    </div>
+
+    <div id="cartItemsList" class="cart-items-list">
+      <!-- Items dynamically populated -->
+      <div class="empty-cart-message">
+        <i class="fa-solid fa-flask"></i>
+        <p>Your luxury flacon bag is currently empty.</p>
+        <a href="#collections" class="btn btn-luxury-gold" onclick="closeCart()">Explore The Anthology</a>
+      </div>
+    </div>
+
+    <!-- Complimentary Discovery Vials Picker -->
+    <div class="cart-complimentary-box">
+      <div class="comp-header">
+        <i class="fa-solid fa-gift"></i>
+        <span>Complimentary Discovery Vials (Select 2):</span>
+      </div>
+      <div class="vial-selectors">
+        <select id="vialSelect1" class="vial-dropdown" aria-label="Complimentary Vial 1">
+          <option value="glory-oud">Vial 1: Glory Oud (2ml)</option>
+          <option value="ice-breeze">Vial 1: Ice Breeze (2ml)</option>
+          <option value="dubai-gold">Vial 1: Dubai Gold (2ml)</option>
+          <option value="creed-aventus">Vial 1: Creed Aventus (2ml)</option>
+        </select>
+        <select id="vialSelect2" class="vial-dropdown" aria-label="Complimentary Vial 2">
+          <option value="mexican-tobacco">Vial 2: Mexican Tobacco (2ml)</option>
+          <option value="poison-wax">Vial 2: Poison Wax (2ml)</option>
+          <option value="chanel-blue">Vial 2: Chanel Blue (2ml)</option>
+          <option value="gucci-flora">Vial 2: Gucci Flora (2ml)</option>
+        </select>
+      </div>
+      <label class="luxury-gift-toggle">
+        <input type="checkbox" id="giftPackagingCheck" checked>
+        <span>Include Complimentary Satin Ribbon &amp; Velvet Gift Box</span>
+      </label>
+    </div>
+
+    <!-- Cart Footer & Checkout -->
+    <div class="cart-drawer-footer">
+      <div class="promo-code-wrap">
+        <input type="text" id="promoInput" placeholder="Promo code (try BUY2GET1 or LUXURY15)" aria-label="Enter promo code">
+        <button id="applyPromoBtn" class="btn-apply-promo">Apply</button>
+      </div>
+      <div id="promoFeedback" class="promo-feedback"></div>
+
+      <div class="cart-breakdown">
+        <div class="c-row">
+          <span>Subtotal</span>
+          <span id="cartSubtotal" class="c-val">$0.00</span>
+        </div>
+        <div class="c-row" id="discountRow" style="display:none;">
+          <span>Promotional Privilege</span>
+          <span id="cartDiscount" class="c-val discount-val">-$0.00</span>
+        </div>
+        <div class="c-row">
+          <span>Worldwide Priority Shipping</span>
+          <span id="cartShipping" class="c-val">COMPLIMENTARY</span>
+        </div>
+        <div class="c-divider"></div>
+        <div class="c-row total-row">
+          <span>Estimated Total</span>
+          <span id="cartTotal" class="c-val gold-total">$0.00</span>
+        </div>
+      </div>
+
+      <button id="checkoutBtn" class="btn btn-luxury-gold btn-block checkout-action-btn">
+        <i class="fa-solid fa-lock"></i> Proceed to Secure Checkout
+      </button>
+      
+      <div class="cart-guarantee">
+        <i class="fa-solid fa-shield-halved"></i> 100% Authentic Handcrafted Flacons &bull; Risk-Free Returns
+      </div>
+    </div>
+  </div>
+
+  <!-- =======================================================================
+       16. BESPOKE PRODUCT DETAIL MODAL (Quick View)
+       ======================================================================= -->
+  <div id="productModal" class="product-modal">
+    <div class="product-modal-inner">
+      <button id="closeProductModal" class="close-btn" aria-label="Close Product Inspection">&times;</button>
+      
+      <div class="modal-product-layout">
+        <!-- Left: Image Showcase -->
+        <div class="modal-image-col">
+          <div class="modal-bottle-backdrop">
+            <img id="modalBottleImg" src="assets/bottles_transparent/glory-oud.png" alt="Perfume Bottle">
+          </div>
+          <div class="modal-badge-row">
+            <span id="modalBadge" class="modal-badge">Maison Signature</span>
+            <span id="modalConcentration" class="modal-concentration">Extrait de Parfum</span>
+          </div>
+        </div>
+
+        <!-- Right: Details & Olfactory Pyramid -->
+        <div class="modal-details-col">
+          <span id="modalCategory" class="modal-cat">Royal Ouds &amp; Woods</span>
+          <h2 id="modalTitle" class="modal-title">Glory Oud</h2>
+          <p id="modalTagline" class="modal-tagline">"The Crown Jewel of Royal Cambodian Agarwood"</p>
+          
+          <div class="modal-reviews-stars">
+            <span id="modalStars" class="stars-gold"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></span>
+            <span id="modalRatingText">4.98 (248 Connoisseur Reviews)</span>
+          </div>
+
+          <p id="modalDesc" class="modal-desc-text">
+            Crafted around an opulent 30-year wild harvest Cambodian Oud, Glory Oud wraps the wearer in an intoxicating aura of liquid gold, smoky resins, and velvet rose petals.
+          </p>
+
+          <!-- Olfactory Pyramid Details -->
+          <div class="modal-pyramid-box">
+            <h4><i class="fa-solid fa-layer-group"></i> Olfactory Architecture</h4>
+            <div class="pyramid-tier">
+              <span class="tier-label">TOP NOTES:</span>
+              <span id="modalTopNotes" class="tier-content">Rare Golden Saffron, Bergamot Calabra, Nutmeg</span>
+            </div>
+            <div class="pyramid-tier">
+              <span class="tier-label">HEART NOTES:</span>
+              <span id="modalHeartNotes" class="tier-content">Aged Cambodian Oud, Bulgarian Damask Rose</span>
+            </div>
+            <div class="pyramid-tier">
+              <span class="tier-label">BASE NOTES:</span>
+              <span id="modalBaseNotes" class="tier-content">Golden Amber, Smoked Cedar, Benzoin Tears, Velvet Musk</span>
+            </div>
+          </div>
+
+          <!-- Performance Metrics -->
+          <div class="modal-metrics-box">
+            <div class="metric-gauge">
+              <div class="gauge-label">
+                <span>Longevity</span>
+                <span id="gaugeLongevityText">18+ Hours (96%)</span>
+              </div>
+              <div class="gauge-bar"><div id="gaugeLongevityBar" class="gauge-fill" style="width: 96%;"></div></div>
+            </div>
+            <div class="metric-gauge">
+              <div class="gauge-label">
+                <span>Sillage &amp; Trail</span>
+                <span id="gaugeSillageText">Majestic Radiance (92%)</span>
+              </div>
+              <div class="gauge-bar"><div id="gaugeSillageBar" class="gauge-fill" style="width: 92%;"></div></div>
+            </div>
+          </div>
+
+          <!-- Size Selection -->
+          <div class="size-selection-box">
+            <label>Select Flacon Format:</label>
+            <div class="size-options">
+              <button class="size-btn active" data-size="30ml" data-price-mult="1.0">
+                <span class="s-vol">30 ML / 1.0 FL.OZ.</span>
+                <span class="s-price" id="modalPrice30">$185</span>
+              </button>
+              <button class="size-btn" data-size="50ml" data-price-mult="1.45">
+                <span class="s-vol">50 ML / 1.7 FL.OZ.</span>
+                <span class="s-price" id="modalPrice50">$268</span>
+              </button>
+              <button class="size-btn" data-size="100ml" data-price-mult="2.1">
+                <span class="s-vol">100 ML / 3.4 FL.OZ.</span>
+                <span class="s-price" id="modalPrice100">$388</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Modal Actions -->
+          <div class="modal-cta-row">
+            <button id="modalAddToCartBtn" class="btn btn-luxury-gold btn-modal-cart">
+              <i class="fa-solid fa-bag-shopping"></i> Add Flacon to Bag (<span id="modalSelectedPrice">$185</span>)
+            </button>
+            <button class="btn btn-luxury-outline" onclick="openScentFinder()">
+              <i class="fa-solid fa-compass"></i> Scent Match
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =======================================================================
+       17. TRIO SLOT PICKER MODAL
+       ======================================================================= -->
+  <div id="slotPickerModal" class="slot-picker-modal">
+    <div class="slot-picker-inner">
+      <button id="closeSlotPicker" class="close-btn" aria-label="Close Slot Picker">&times;</button>
+      <div class="picker-header">
+        <h3>Choose Flacon for Slot <span id="pickerSlotNum">1</span></h3>
+        <p>Select any masterpiece from the ORVÉLLE Anthology to assign to your custom trio.</p>
+      </div>
+      <div id="pickerProductsGrid" class="picker-products-grid"></div>
+    </div>
+  </div>
+
+  <!-- =======================================================================
+       18. CHECKOUT ORDER SUCCESS MODAL
+       ======================================================================= -->
+  <div id="checkoutSuccessModal" class="checkout-modal">
+    <div class="checkout-modal-inner text-center">
+      <div class="success-seal">
+        <i class="fa-solid fa-check"></i>
+      </div>
+      <h2>Order Placed with Distinction</h2>
+      <p class="order-id">Maison Order Ref: <strong>#ORV-88294</strong></p>
+      <p class="order-msg">
+        Your bespoke allocation has been received by our Parisian atelier. Each flacon is being carefully inspected, hand-packaged into our custom velvet casket, and sealed with 24K gold wax.
+      </p>
+      <div class="order-receipt-summary" id="receiptSummary"></div>
+      <button class="btn btn-luxury-gold" onclick="closeCheckoutModal()">Return to Boutique</button>
+    </div>
+  </div>
+
+  <!-- =======================================================================
+       19. FOOTER
+       ======================================================================= -->
+  <!-- =======================================================================
+       19. ARCHITECTURAL LUXURY MAISON FOOTER
+       ======================================================================= -->
+  <footer class="main-footer">
+    <!-- VIP Newsletter Privilege Bar -->
+    <div class="footer-vip-strip">
+      <div class="container footer-vip-inner">
+        <div class="vip-text-block">
+          <span class="vip-sub">ORVÉLLE PRIVILEGED ALLOCATION</span>
+          <h3>Subscribe for Private Vault Access</h3>
+          <p>Receive confidential invitations to limited batch harvests, private boutique salons, and a complimentary discovery coffret with your inaugural acquisition.</p>
+        </div>
+        <form class="footer-newsletter-form" onsubmit="event.preventDefault(); alert('Bienvenue to the ORVÉLLE Private Register. Privilege code VIP20 has been activated for your bag.');">
+          <div class="input-with-button">
+            <input type="email" placeholder="Enter your private email address..." required aria-label="Enter email for VIP allocation">
+            <button type="submit" class="btn btn-luxury-gold">Register Privilege <i class="fa-solid fa-arrow-right"></i></button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Main Footer Multi-Column Grid -->
+    <div class="container footer-grid-opulent">
+      <!-- Col 1: Small Refined Brand Crest & Philosophy -->
+      <div class="footer-col brand-col-refined">
+        <div class="brand-crest-mini">
+          <img src="assets/images/brandlogo.jpg" alt="ORVÉLLE Gold Crest" class="crest-mini-img">
+        </div>
+        <span class="brand-name-mini">ORVÉLLE</span>
+        <span class="brand-sub-mini">MAISON DE PARFUM &bull; PARIS &bull; DUBAI</span>
+        <p class="footer-mission-text">
+          Purveyors of ultra-concentrated 35% Extrait de Parfum. Uniting centuries of French royal distillation in Grasse with the rarest wild-harvested Cambodian agarwood.
+        </p>
+        <div class="footer-social-icons-refined">
+          <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#" aria-label="Pinterest"><i class="fa-brands fa-pinterest"></i></a>
+          <a href="#" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+          <a href="#" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+        </div>
+      </div>
+
+      <!-- Col 2: The Olfactory Anthology -->
+      <div class="footer-col">
+        <h4 class="f-col-title">The Anthology</h4>
+        <ul class="f-links-list">
+          <li><a href="#collections" onclick="filterByFamily('oud')">Royal Ouds &amp; Agarwoods</a></li>
+          <li><a href="#collections" onclick="filterByFamily('oriental')">Spiced &amp; Sensual Elixirs</a></li>
+          <li><a href="#collections" onclick="filterByFamily('fresh')">Fresh Aquatic &amp; Citrus</a></li>
+          <li><a href="#collections" onclick="filterByFamily('floral')">Floral &amp; Sweet Sophistication</a></li>
+          <li><a href="#collections" onclick="filterByFamily('signature')">Private Signature Vault</a></li>
+          <li><a href="#trioOffer">The Connoisseur's Trio Box</a></li>
+        </ul>
+      </div>
+
+      <!-- Col 3: Maison Rituals & Science -->
+      <div class="footer-col">
+        <h4 class="f-col-title">Maison Rituals</h4>
+        <ul class="f-links-list">
+          <li><a href="#sprayExperience">The Micro-Mist Dispersion</a></li>
+          <li><a href="#occasions">Curated Occasion Matrix</a></li>
+          <li><a href="#scentFinder">Digital Olfactory Quiz</a></li>
+          <li><a href="#layering">Bespoke Layering Guide</a></li>
+          <li><a href="#atelier">L'Atelier de Grasse</a></li>
+          <li><a href="#hero">The 35% Extrait Standard</a></li>
+        </ul>
+      </div>
+
+      <!-- Col 4: Private Client Concierge -->
+      <div class="footer-col">
+        <h4 class="f-col-title">Private Concierge</h4>
+        <ul class="f-links-list">
+          <li><a href="#concierge">Book Salon Consultation</a></li>
+          <li><a href="#trioOffer">Complimentary Discovery Coffret</a></li>
+          <li><a href="#">Bespoke Wedding &amp; Gala Scenting</a></li>
+          <li><a href="#">Flacon Refill &amp; Restoration Protocol</a></li>
+          <li><a href="#">Corporate &amp; Diplomatic Gifting</a></li>
+          <li><a href="#">Track Insured Dispatch</a></li>
+        </ul>
+      </div>
+
+      <!-- Col 5: Global Boutique Flagships -->
+      <div class="footer-col boutique-col">
+        <h4 class="f-col-title">Maison Salons</h4>
+        <div class="salon-address-block">
+          <p><strong>Paris:</strong> 26 Place Vend&ocirc;me, 75001 Paris</p>
+          <p><strong>Dubai:</strong> Fashion Avenue, The Dubai Mall</p>
+          <p><strong>London:</strong> 42 New Bond Street, Mayfair</p>
+          <p><strong>Milan:</strong> Via Montenapoleone, 14</p>
+          <p class="salon-contact"><i class="fa-solid fa-phone"></i> +33 1 42 68 00 00</p>
+          <p class="salon-contact"><i class="fa-solid fa-envelope"></i> concierge@orvelle-parfums.com</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Trust Seals Strip -->
+    <div class="footer-trust-seals">
+      <div class="container seals-inner">
+        <div class="seal-item">
+          <i class="fa-solid fa-shield-halved"></i>
+          <span>100% Certified 35% Extrait</span>
+        </div>
+        <div class="seal-item">
+          <i class="fa-solid fa-leaf"></i>
+          <span>Artisanal Cruelty-Free Vegan</span>
+        </div>
+        <div class="seal-item">
+          <i class="fa-solid fa-plane-up"></i>
+          <span>White-Glove Insured Delivery</span>
+        </div>
+        <div class="seal-item">
+          <i class="fa-solid fa-lock"></i>
+          <span>256-Bit Encrypted Checkout</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Legal Bar -->
+    <div class="footer-bottom">
+      <div class="container footer-bottom-inner">
+        <p>&copy; 2026 ORVÉLLE MAISON DE PARFUM. ALL RIGHTS RESERVED. HAUTE PARFUMERIE INTERNATIONALE.</p>
+        <div class="footer-legal-links">
+          <a href="#">Privacy Policy</a>
+          <span class="sep">•</span>
+          <a href="#">Terms of Distinction</a>
+          <span class="sep">•</span>
+          <a href="#">Certificates of Authenticity</a>
+          <span class="sep">•</span>
+          <a href="#">Sustainability Mandate</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="js/products.js"></script>
+  <script src="js/scent-quiz.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
