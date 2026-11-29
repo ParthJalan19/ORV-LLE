@@ -4308,14 +4308,35 @@ CART DRAWER & OVERLAY
 
 /* Tablets Portrait & Mobile (max-width: 768px) */
 @media (max-width: 768px) {
+  /* 1. TOP ANNOUNCEMENT CLEANUP */
+  .top-announcement .announcement-left,
+  .top-announcement .announcement-right {
+    display: none !important;
+  }
+  .top-announcement .announcement-inner {
+    justify-content: center !important;
+  }
+  .top-announcement .announcement-center {
+    width: 100% !important;
+  }
+  .announcement-track {
+    justify-content: center;
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+  }
+
   .header-container {
-    height: 72px;
+    height: 68px;
+    padding: 0 16px;
   }
   .header-offer-pill {
     display: none !important;
   }
+
+  /* 2. HERO SECTION & PROOF STRIP MOBILE FIX */
   .hero-cinematic-section {
-    min-height: 85vh;
+    min-height: auto;
+    padding-bottom: 0;
   }
   .hero-cinematic-video {
     object-position: 80% center;
@@ -4339,10 +4360,31 @@ CART DRAWER & OVERLAY
     right: 0;
     top: 50px;
   }
-  .hero-proof-inner {
-    flex-wrap: wrap;
-    gap: 20px;
+  .hero-proof-strip {
+    position: relative !important;
+    bottom: auto !important;
+    left: auto !important;
+    width: 100% !important;
+    margin-top: 36px !important;
+    padding: 16px 0 !important;
   }
+  .hero-proof-inner {
+    display: grid !important;
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 16px 12px !important;
+    justify-content: center !important;
+    text-align: center;
+  }
+  .hero-proof-inner .p-divider {
+    display: none !important;
+  }
+  .proof-metric .p-num {
+    font-size: 1.5rem !important;
+  }
+  .proof-metric .p-txt {
+    font-size: 0.70rem !important;
+  }
+
   .spray-cinematic-section {
     padding: 70px 0;
     min-height: auto;
@@ -4353,6 +4395,7 @@ CART DRAWER & OVERLAY
   .occasions-grid {
     grid-template-columns: 1fr;
   }
+
   .trust-strip-inner {
     grid-template-columns: 1fr 1fr;
     gap: 0;
@@ -4369,15 +4412,185 @@ CART DRAWER & OVERLAY
   .trust-item:nth-last-child(-n+2) {
     border-bottom: none;
   }
+
+  /* 3. TRIO OFFER MOBILE STACK */
+  .bundle-slots {
+    flex-direction: column !important;
+    align-items: center !important;
+    gap: 12px !important;
+  }
+  .bundle-slot {
+    width: 100% !important;
+    max-width: 320px !important;
+    min-width: 0 !important;
+    flex: none !important;
+  }
+  .bundle-plus {
+    margin: 4px auto !important;
+    font-size: 1.8rem !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    color: var(--gold-primary) !important;
+  }
+  .bundle-checkout-bar {
+    flex-direction: column !important;
+    gap: 18px !important;
+    text-align: center !important;
+    align-items: center !important;
+  }
+  .bundle-total {
+    text-align: center !important;
+  }
+
+  /* 4. SCENT QUIZ MOBILE CARDS */
+  .quiz-box {
+    padding: 24px 16px !important;
+  }
+  .quiz-question {
+    font-size: 1.18rem !important;
+    margin-bottom: 20px !important;
+    line-height: 1.3 !important;
+  }
+  .quiz-options-grid {
+    grid-template-columns: 1fr !important;
+    gap: 12px !important;
+  }
+  .quiz-card {
+    padding: 16px 14px !important;
+  }
+  .quiz-card-icon {
+    font-size: 1.3rem !important;
+    margin-bottom: 8px !important;
+  }
+  .quiz-card-title {
+    font-size: 0.95rem !important;
+    margin-bottom: 4px !important;
+  }
+  .quiz-card-desc {
+    font-size: 0.78rem !important;
+    line-height: 1.35 !important;
+  }
+  .quiz-progress-bar {
+    margin-bottom: 24px !important;
+  }
+  .progress-step {
+    font-size: 0.65rem !important;
+    gap: 6px !important;
+    letter-spacing: 0.1em !important;
+  }
+  .progress-step span {
+    width: 24px !important;
+    height: 24px !important;
+    font-size: 0.65rem !important;
+  }
+  .progress-line {
+    margin: 0 8px !important;
+  }
+
+  /* 5. MAISON PROTOCOL 4-STEP GRID */
+  .process-steps-grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 24px 14px !important;
+    align-items: flex-start !important;
+  }
+  .p-connector {
+    display: none !important;
+  }
+  .p-step {
+    flex: none !important;
+    width: 100% !important;
+    text-align: center !important;
+  }
+  .p-icon {
+    width: 50px !important;
+    height: 50px !important;
+    font-size: 1.1rem !important;
+    margin: 0 auto 10px !important;
+  }
+  .p-step h4 {
+    font-size: 0.90rem !important;
+    margin-bottom: 4px !important;
+  }
+  .p-step p {
+    font-size: 0.75rem !important;
+    line-height: 1.35 !important;
+  }
+
+  /* 6. TESTIMONIALS MOBILE CAROUSEL */
+  .testimonials-marquee-wrapper {
+    -webkit-mask-image: none !important;
+    mask-image: none !important;
+    padding: 20px 0 !important;
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch !important;
+  }
+  .testimonials-marquee-track {
+    gap: 16px !important;
+    animation: testimonialScroll 60s linear infinite !important;
+  }
   .testimonials-marquee-track .test-card {
-    flex: 0 0 320px;
-    min-width: 320px;
-    padding: 24px 20px;
+    flex: 0 0 280px !important;
+    min-width: 280px !important;
+    max-width: 85vw !important;
+    padding: 22px 18px !important;
   }
+  .test-quote {
+    font-size: 0.82rem !important;
+    line-height: 1.55 !important;
+    margin-bottom: 16px !important;
+  }
+  .test-rating {
+    margin-bottom: 12px !important;
+  }
+
+  /* 7. FOOTER 2-COLUMN BALANCED MOBILE GRID */
   .footer-grid-opulent {
-    grid-template-columns: 1fr;
-    gap: 30px;
+    grid-template-columns: 1fr 1fr !important;
+    gap: 30px 20px !important;
+    padding: 40px 0 30px !important;
   }
+  .footer-brand-col {
+    grid-column: 1 / -1 !important;
+    text-align: center !important;
+    margin-bottom: 10px !important;
+  }
+  .footer-brand-col .brand-identity-footer {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    margin-bottom: 12px !important;
+  }
+  .footer-brand-col .brand-crest-mini {
+    margin: 0 auto 10px !important;
+  }
+  .footer-brand-col .brand-desc {
+    max-width: 320px !important;
+    margin: 0 auto 16px !important;
+    font-size: 0.80rem !important;
+  }
+  .footer-social-links {
+    justify-content: center !important;
+  }
+  .f-col-title {
+    font-size: 0.85rem !important;
+    margin-bottom: 14px !important;
+  }
+  .f-links-list li {
+    margin-bottom: 8px !important;
+  }
+  .f-links-list a {
+    font-size: 0.75rem !important;
+    line-height: 1.35 !important;
+  }
+  .salon-address-block p {
+    font-size: 0.75rem !important;
+    line-height: 1.4 !important;
+    margin-bottom: 6px !important;
+  }
+
   .footer-vip-inner {
     flex-direction: column;
     align-items: flex-start;
