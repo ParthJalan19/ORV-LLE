@@ -13,6 +13,7 @@
   let userOccasion = 'evening';
   let userNote = 'oud';
   let matchedProduct = null;
+  let currentStep = 1;
 
   // Step 1 Options
   if (quizStep1) {
@@ -63,6 +64,7 @@
   }
 
   function goToStep(stepNum) {
+    currentStep = stepNum;
     // Hide all steps
     if (quizStep1) quizStep1.classList.remove('active');
     if (quizStep2) quizStep2.classList.remove('active');
@@ -83,6 +85,23 @@
     if (stepNum === 2 && quizStep2) quizStep2.classList.add('active');
     if (stepNum === 3 && quizStep3) quizStep3.classList.add('active');
   }
+
+  // Back buttons & clickable progress steps
+  document.querySelectorAll('.quiz-back-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const targetStep = parseInt(btn.dataset.back, 10);
+      if (targetStep) goToStep(targetStep);
+    });
+  });
+
+  progressSteps.forEach(step => {
+    step.addEventListener('click', () => {
+      const targetStep = parseInt(step.dataset.step, 10);
+      if (targetStep && targetStep <= currentStep) {
+        goToStep(targetStep);
+      }
+    });
+  });
 
   function calculateAndShowResult() {
     if (quizStep1) quizStep1.classList.remove('active');
@@ -108,6 +127,9 @@
     matchedProduct = bestProduct;
 
     // Populate Result Card
+    const matchPct = Math.min(99, Math.max(91, 88 + Math.round(highestScore / 9)));
+    const matchScoreEl = document.querySelector('.result-match-score');
+    if (matchScoreEl) matchScoreEl.textContent = `${matchPct}% Affinity Match`;
     document.getElementById('resultBottleImg').src = matchedProduct.image;
     document.getElementById('resultCategory').textContent = matchedProduct.categoryName;
     document.getElementById('resultName').textContent = matchedProduct.name;

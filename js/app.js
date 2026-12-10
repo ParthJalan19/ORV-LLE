@@ -21,9 +21,23 @@
   const fragranceSearchInput = document.getElementById('fragranceSearchInput');
   const searchResultsGrid = document.getElementById('searchResultsGrid');
 
-  // Bundle Builder State
-  let bundleSlotIds = ['glory-oud', 'ice-breeze', 'dubai-gold'];
+  // Bundle Builder State (Default: Glory Oud $185, Dubai Gold $210, Ice Breeze $165 -> lowest is Ice Breeze)
+  let bundleSlotIds = ['glory-oud', 'dubai-gold', 'ice-breeze'];
   let activePickingSlot = 1;
+  let currentFreeSlotIndex = 2;
+
+  // Luxury Toast Helper
+  let toastTimer = null;
+  window.showToast = function (message) {
+    const toast = document.getElementById('luxuryToast');
+    if (!toast) return;
+    toast.innerHTML = `<i class="fa-solid fa-sparkles" style="color:var(--gold-primary); margin-right:8px;"></i>${message}`;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => {
+      toast.classList.remove('show');
+    }, 3800);
+  };
 
   // Active modal product state
   let currentModalProduct = null;
@@ -201,33 +215,60 @@
     });
   }
 
-  // 3. BUY 2 GET 1 FREE (TRIO BUILDER)
+  // 3. BUY 2 GET 1 FREE (TRIO BUILDER — LOWEST PRICED FLACON AUTOMATICALLY COMPLIMENTARY)
   window.updateBundlePrices = function () {
-    const p1 = PRODUCTS.find(p => p.id === bundleSlotIds[0]);
-    const p2 = PRODUCTS.find(p => p.id === bundleSlotIds[1]);
-    const p3 = PRODUCTS.find(p => p.id === bundleSlotIds[2]);
+    const slots = bundleSlotIds.map(id => PRODUCTS.find(p => p.id === id));
+    if (slots.some(p => !p)) return;
 
-    if (!p1 || !p2 || !p3) return;
+    // Find lowest-priced flacon (on tie, prefer the last slot so Slot 3 stays intuitive)
+    let freeIdx = 0;
+    for (let i = 1; i < slots.length; i++) {
+      if (slots[i].price <= slots[freeIdx].price) {
+        freeIdx = i;
+      }
+    }
+    currentFreeSlotIndex = freeIdx;
 
-    document.getElementById('slotImg1').src = p1.image;
-    document.getElementById('slotTitle1').textContent = p1.name;
-    document.getElementById('slotPrice1').textContent = window.formatPrice(p1.price);
+    slots.forEach((p, idx) => {
+      const slotNum = idx + 1;
+      const isFree = idx === freeIdx;
+      const slotEl = document.getElementById(`bundleSlot${slotNum}`);
+      const badgeEl = document.getElementById(`slotBadge${slotNum}`);
+      const imgEl = document.getElementById(`slotImg${slotNum}`);
+      const titleEl = document.getElementById(`slotTitle${slotNum}`);
+      const priceEl = document.getElementById(`slotPrice${slotNum}`);
+      const btnEl = document.getElementById(`slotBtn${slotNum}`);
 
-    document.getElementById('slotImg2').src = p2.image;
-    document.getElementById('slotTitle2').textContent = p2.name;
-    document.getElementById('slotPrice2').textContent = window.formatPrice(p2.price);
+      if (slotEl) slotEl.classList.toggle('free-slot', isFree);
+      if (badgeEl) {
+        badgeEl.classList.toggle('free-badge', isFree);
+        badgeEl.innerHTML = isFree
+          ? `<i class="fa-solid fa-gift"></i> FLACON ${slotNum} (COMPLIMENTARY)`
+          : `FLACON ${slotNum} (PURCHASED)`;
+      }
+      if (imgEl) imgEl.src = p.image;
+      if (titleEl) titleEl.textContent = p.name;
+      if (priceEl) {
+        priceEl.classList.toggle('free-strikethrough', isFree);
+        priceEl.innerHTML = isFree
+          ? `<del>${window.formatPrice(p.price)}</del> <strong>FREE (${window.formatPrice(0)})</strong>`
+          : window.formatPrice(p.price);
+      }
+      if (btnEl) {
+        btnEl.textContent = isFree ? 'Change Free Scent' : 'Change Scent';
+      }
+    });
 
-    document.getElementById('slotImg3').src = p3.image;
-    document.getElementById('slotTitle3').textContent = p3.name;
-    document.getElementById('slotPrice3').innerHTML = `<del>${window.formatPrice(p3.price)}</del> <strong>FREE (${window.formatPrice(0)})</strong>`;
+    const originalTotal = slots.reduce((sum, p) => sum + p.price, 0);
+    const savings = slots[freeIdx].price;
+    const discountedTotal = originalTotal - savings;
 
-    const originalTotal = p1.price + p2.price + p3.price;
-    const discountedTotal = p1.price + p2.price;
-    const savings = p3.price;
-
-    document.getElementById('bundleOriginalTotal').textContent = window.formatPrice(originalTotal);
-    document.getElementById('bundleDiscountedTotal').textContent = window.formatPrice(discountedTotal);
-    document.querySelector('.save-tag').textContent = `YOU SAVE ${window.formatPrice(savings)}`;
+    const origEl = document.getElementById('bundleOriginalTotal');
+    const discEl = document.getElementById('bundleDiscountedTotal');
+    const saveEl = document.getElementById('bundleSaveTag') || document.querySelector('.save-tag');
+    if (origEl) origEl.textContent = window.formatPrice(originalTotal);
+    if (discEl) discEl.textContent = window.formatPrice(discountedTotal);
+    if (saveEl) saveEl.textContent = `YOU SAVE ${window.formatPrice(savings)}`;
   };
 
   // Slot Picker Modal
@@ -236,6 +277,11 @@
   const pickerProductsGrid = document.getElementById('pickerProductsGrid');
   const pickerSlotNum = document.getElementById('pickerSlotNum');
 
+  window.closeSlotPicker = function () {
+    if (slotPickerModal) slotPickerModal.classList.remove('show');
+    if (backdropOverlay) backdropOverlay.classList.remove('show');
+  };
+
   window.openSlotPicker = function (slotIndex) {
     activePickingSlot = slotIndex;
     if (pickerSlotNum) pickerSlotNum.textContent = slotIndex;
@@ -243,7 +289,7 @@
     if (pickerProductsGrid) {
       pickerProductsGrid.innerHTML = PRODUCTS.map(p => `
         <div class="picker-item" onclick="selectSlotProduct('${p.id}')">
-          <img src="${p.image}" alt="${p.name}">
+          <img src="${p.image}" alt="${p.name}" loading="lazy">
           <h5>${p.name}</h5>
           <span>${window.formatPrice(p.price)}</span>
         </div>
@@ -257,30 +303,30 @@
   window.selectSlotProduct = function (productId) {
     bundleSlotIds[activePickingSlot - 1] = productId;
     window.updateBundlePrices();
-    if (slotPickerModal) slotPickerModal.classList.remove('show');
-    if (backdropOverlay) backdropOverlay.classList.remove('show');
+    window.closeSlotPicker();
   };
 
   if (closeSlotPickerBtn) {
-    closeSlotPickerBtn.addEventListener('click', () => {
-      if (slotPickerModal) slotPickerModal.classList.remove('show');
-      if (backdropOverlay) backdropOverlay.classList.remove('show');
-    });
+    closeSlotPickerBtn.addEventListener('click', window.closeSlotPicker);
   }
 
-  // Add Trio Bundle to Bag
+  // Add Trio Bundle to Bag (lowest-priced flacon is automatically complimentary)
   const addBundleToBagBtn = document.getElementById('addBundleToBagBtn');
   if (addBundleToBagBtn) {
     addBundleToBagBtn.addEventListener('click', () => {
-      // Add slot 1 & slot 2 paid, slot 3 complimentary ($0)
-      window.addToCart(bundleSlotIds[0], '30ml', 1, false);
-      window.addToCart(bundleSlotIds[1], '30ml', 1, false);
-      window.addToCart(bundleSlotIds[2], '30ml', 1, true); // free!
+      bundleSlotIds.forEach((id, idx) => {
+        window.addToCart(id, '30ml', 1, idx === currentFreeSlotIndex);
+      });
+      window.showToast('Your Curated 3-Flacon Trio has been added with the lowest-priced flacon complimentary.');
       window.openCart();
     });
   }
 
   // 4. INSTANT SEARCH MODAL
+  window.closeSearchModal = function () {
+    if (searchModal) searchModal.classList.remove('show');
+  };
+
   if (searchTriggerBtn && searchModal) {
     searchTriggerBtn.addEventListener('click', () => {
       searchModal.classList.add('show');
@@ -289,9 +335,7 @@
   }
 
   if (closeSearchModalBtn && searchModal) {
-    closeSearchModalBtn.addEventListener('click', () => {
-      searchModal.classList.remove('show');
-    });
+    closeSearchModalBtn.addEventListener('click', window.closeSearchModal);
   }
 
   if (fragranceSearchInput && searchResultsGrid) {
@@ -316,8 +360,8 @@
         searchResultsGrid.innerHTML = '<p style="color:var(--text-muted); grid-column: 1/-1;">No fragrances match your search inquiry.</p>';
       } else {
         searchResultsGrid.innerHTML = matches.map(p => `
-          <div class="picker-item" onclick="searchModal.classList.remove('show'); openProductModal('${p.id}')">
-            <img src="${p.image}" alt="${p.name}">
+          <div class="picker-item" onclick="closeSearchModal(); openProductModal('${p.id}')">
+            <img src="${p.image}" alt="${p.name}" loading="lazy">
             <h5>${p.name}</h5>
             <small style="color:var(--gold-warm); font-size:0.7rem;">${p.categoryName}</small>
             <span>${window.formatPrice(p.price)}</span>
@@ -579,6 +623,131 @@
       video.play().catch(() => {});
     }
   });
+
+  // 11. DYNAMIC OCCASION COUNTS SYNC
+  document.querySelectorAll('[data-family-count]').forEach(el => {
+    const fam = el.dataset.familyCount;
+    const count = PRODUCTS.filter(p => p.category === fam).length;
+    el.textContent = `${count} Formulation${count === 1 ? '' : 's'}`;
+  });
+
+  // 12. DISCOVERY COFFRET & LAYERING PAIRINGS
+  const addCoffretBtn = document.getElementById('addCoffretBtn');
+  if (addCoffretBtn) {
+    addCoffretBtn.addEventListener('click', () => {
+      if (window.addCustomItemToCart) {
+        window.addCustomItemToCart({
+          id: 'discovery-coffret-5x2ml',
+          name: '5×2ml Discovery Coffret',
+          image: 'assets/bottles_transparent/glory-oud.png',
+          category: 'Atelier Sampling Vault',
+          size: '5×2ml + $45 Voucher',
+          price: 45
+        });
+      }
+      window.showToast('5×2ml Discovery Coffret added to your bag with $45 redeemable credit.');
+      window.openCart();
+    });
+  }
+
+  window.addLayeringPair = function (id1, id2) {
+    window.addToCart(id1, '30ml', 1, false);
+    window.addToCart(id2, '30ml', 1, false);
+    const p1 = PRODUCTS.find(p => p.id === id1);
+    const p2 = PRODUCTS.find(p => p.id === id2);
+    window.showToast(`Layering duo added: ${p1 ? p1.name : id1} + ${p2 ? p2.name : id2}.`);
+    window.openCart();
+  };
+
+  // 13. FAQ ACCORDION
+  const faqItems = document.querySelectorAll('#faqAccordion .faq-item');
+  faqItems.forEach(item => {
+    const trigger = item.querySelector('.faq-trigger');
+    if (!trigger) return;
+    trigger.addEventListener('click', () => {
+      const isOpen = item.classList.contains('active');
+      faqItems.forEach(other => {
+        other.classList.remove('active');
+        const otherTrigger = other.querySelector('.faq-trigger');
+        if (otherTrigger) otherTrigger.setAttribute('aria-expanded', 'false');
+      });
+      if (!isOpen) {
+        item.classList.add('active');
+        trigger.setAttribute('aria-expanded', 'true');
+      }
+    });
+  });
+
+  // 14. SCROLL REVEAL ENGINE (INTERSECTION OBSERVER)
+  const revealEls = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const revealObserver = new IntersectionObserver((entries, observer) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -36px 0px' });
+
+    revealEls.forEach(el => revealObserver.observe(el));
+  } else {
+    revealEls.forEach(el => el.classList.add('is-visible'));
+  }
+
+  // 15. TOP SCROLL PROGRESS BAR & LENIS SMOOTH SCROLL
+  const scrollProgressBar = document.getElementById('scrollProgressBar');
+  function updateScrollProgressBar() {
+    if (!scrollProgressBar) return;
+    const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+    const pct = Math.min(100, Math.max(0, (window.scrollY / maxScroll) * 100));
+    scrollProgressBar.style.width = `${pct}%`;
+  }
+  window.addEventListener('scroll', updateScrollProgressBar, { passive: true });
+  updateScrollProgressBar();
+
+  let lenisInstance = null;
+  function initSmoothScroll() {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (typeof window.Lenis !== 'function') return;
+
+    lenisInstance = new window.Lenis({
+      duration: 1.15,
+      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      smoothWheel: true,
+      touchMultiplier: 1.4
+    });
+
+    lenisInstance.on('scroll', () => {
+      updateAnthologyScroll();
+      updateScrollProgressBar();
+    });
+
+    function lenisRaf(time) {
+      lenisInstance.raf(time);
+      requestAnimationFrame(lenisRaf);
+    }
+    requestAnimationFrame(lenisRaf);
+
+    // Smooth anchor links via Lenis
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', (e) => {
+        const href = anchor.getAttribute('href');
+        if (!href || href === '#') return;
+        const target = document.querySelector(href);
+        if (target && lenisInstance) {
+          e.preventDefault();
+          lenisInstance.scrollTo(target, { offset: -76 });
+        }
+      });
+    });
+  }
+
+  if (document.readyState === 'complete') {
+    initSmoothScroll();
+  } else {
+    window.addEventListener('load', initSmoothScroll);
+  }
 
   // INITIALIZE
   window.renderProductsCatalog('all');

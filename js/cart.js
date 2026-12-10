@@ -80,8 +80,52 @@
     updateCartBadge();
   };
 
+  window.addCustomItemToCart = function ({ id, name, image, category, size, price }) {
+    const existingIndex = cart.findIndex(item => item.id === id && item.size === size);
+    if (existingIndex > -1) {
+      cart[existingIndex].qty += 1;
+    } else {
+      cart.push({
+        id,
+        name,
+        image,
+        category,
+        size,
+        price,
+        originalPrice: price,
+        qty: 1,
+        isBundleItem: false
+      });
+    }
+    saveCart();
+    renderCart();
+    updateCartBadge();
+  };
+
   window.removeFromCart = function (index) {
     cart.splice(index, 1);
+    saveCart();
+    renderCart();
+    updateCartBadge();
+  };
+
+  window.addCustomItemToCart = function ({ id, name, image, category, size, price }) {
+    const existingIndex = cart.findIndex(item => item.id === id && item.size === size);
+    if (existingIndex > -1) {
+      cart[existingIndex].qty += 1;
+    } else {
+      cart.push({
+        id,
+        name,
+        image,
+        category,
+        size,
+        price,
+        originalPrice: price,
+        qty: 1,
+        isBundleItem: false
+      });
+    }
     saveCart();
     renderCart();
     updateCartBadge();
@@ -92,6 +136,28 @@
     cart[index].qty += delta;
     if (cart[index].qty <= 0) {
       cart.splice(index, 1);
+    }
+    saveCart();
+    renderCart();
+    updateCartBadge();
+  };
+
+  window.addCustomItemToCart = function ({ id, name, image, category, size, price }) {
+    const existingIndex = cart.findIndex(item => item.id === id && item.size === size);
+    if (existingIndex > -1) {
+      cart[existingIndex].qty += 1;
+    } else {
+      cart.push({
+        id,
+        name,
+        image,
+        category,
+        size,
+        price,
+        originalPrice: price,
+        qty: 1,
+        isBundleItem: false
+      });
     }
     saveCart();
     renderCart();
@@ -141,17 +207,20 @@
       `).join('');
     }
 
-    // Calculations
+    // Promo calculations
     const subtotal = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
     let discount = 0;
 
-    // Auto Buy 2 Get 1 if user has 3+ items and no manual promo
     if (appliedPromo === 'BUY2GET1') {
-      // Find lowest priced non-zero item
-      const paidItems = cart.filter(i => i.price > 0);
-      if (paidItems.length >= 2) {
-        const lowest = Math.min(...paidItems.map(i => i.price));
-        discount = lowest;
+      const hasComplimentaryTrio = cart.some(i => i.isBundleItem);
+      const paidUnitPrices = [];
+      cart.forEach(item => {
+        if (item.price > 0) {
+          for (let q = 0; q < item.qty; q++) paidUnitPrices.push(item.price);
+        }
+      });
+      if (!hasComplimentaryTrio && paidUnitPrices.length >= 3) {
+        discount = Math.min(...paidUnitPrices);
       }
     } else if (appliedPromo === 'LUXURY15') {
       discount = subtotal * 0.15;
@@ -236,14 +305,51 @@
   if (closeCartDrawer) closeCartDrawer.addEventListener('click', window.closeCart);
   if (backdropOverlay) backdropOverlay.addEventListener('click', () => {
     window.closeCart();
-    window.closeProductModal();
-    window.closeMobileDrawer();
+    if (window.closeProductModal) window.closeProductModal();
+    if (window.closeMobileDrawer) window.closeMobileDrawer();
+    if (window.closeSlotPicker) window.closeSlotPicker();
+    if (window.closeCheckoutModal) window.closeCheckoutModal();
   });
 
-  // Currency Dropdown
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      window.closeCart();
+      if (window.closeProductModal) window.closeProductModal();
+      if (window.closeMobileDrawer) window.closeMobileDrawer();
+      if (window.closeSlotPicker) window.closeSlotPicker();
+      if (window.closeCheckoutModal) window.closeCheckoutModal();
+      if (window.closeSearchModal) window.closeSearchModal();
+    }
+  });
+
+  // Currency Dropdown & Mobile Currency Sync
   const currencyBtn = document.getElementById('currencyBtn');
   const currencyMenu = document.getElementById('currencyMenu');
   const currentCurrencyText = document.getElementById('currentCurrency');
+  const mobileCurrencyPills = document.querySelectorAll('#mobileCurrencyPills .m-curr-pill');
+
+  function applyCurrency(curr) {
+    if (!CURRENCIES[curr]) return;
+    currentCurrency = curr;
+    if (currencyMenu) {
+      currencyMenu.querySelectorAll('li').forEach(item => {
+        item.classList.toggle('active', item.dataset.curr === curr);
+      });
+    }
+    mobileCurrencyPills.forEach(pill => {
+      pill.classList.toggle('active', pill.dataset.curr === curr);
+    });
+    if (currentCurrencyText) currentCurrencyText.textContent = CURRENCIES[curr].name;
+    const coffretPriceEl = document.getElementById('coffretPriceDisplay');
+    if (coffretPriceEl) coffretPriceEl.textContent = window.formatPrice(45);
+    saveCart();
+    renderCart();
+    if (window.renderProductsCatalog) {
+      const activeTab = document.querySelector('.filter-tab.active');
+      window.renderProductsCatalog(activeTab ? activeTab.dataset.filter : 'all');
+    }
+    if (window.updateBundlePrices) window.updateBundlePrices();
+  }
 
   if (currencyBtn && currencyMenu) {
     currencyBtn.addEventListener('click', (e) => {
@@ -253,18 +359,8 @@
 
     currencyMenu.querySelectorAll('li').forEach(li => {
       li.addEventListener('click', () => {
-        const curr = li.dataset.curr;
-        if (CURRENCIES[curr]) {
-          currentCurrency = curr;
-          currencyMenu.querySelectorAll('li').forEach(item => item.classList.remove('active'));
-          li.classList.add('active');
-          if (currentCurrencyText) currentCurrencyText.textContent = CURRENCIES[curr].name;
-          currencyMenu.classList.remove('show');
-          saveCart();
-          renderCart();
-          if (window.renderProductsCatalog) window.renderProductsCatalog();
-          if (window.updateBundlePrices) window.updateBundlePrices();
-        }
+        applyCurrency(li.dataset.curr);
+        currencyMenu.classList.remove('show');
       });
     });
 
@@ -272,6 +368,12 @@
       currencyMenu.classList.remove('show');
     });
   }
+
+  mobileCurrencyPills.forEach(pill => {
+    pill.addEventListener('click', () => {
+      applyCurrency(pill.dataset.curr);
+    });
+  });
 
   // Checkout Handler
   const checkoutBtn = document.getElementById('checkoutBtn');
@@ -281,7 +383,9 @@
   if (checkoutBtn) {
     checkoutBtn.addEventListener('click', () => {
       if (cart.length === 0) {
-        alert('Your flacon bag is empty. Please select a fragrance to proceed.');
+        if (window.showToast) {
+          window.showToast('Your flacon bag is empty. Select a fragrance to proceed.');
+        }
         return;
       }
 
@@ -318,7 +422,7 @@
     if (backdropOverlay) backdropOverlay.classList.remove('show');
   };
 
-  // Initial renders
-  renderCart();
+  // Initial renders & currency sync
+  applyCurrency(currentCurrency);
   updateCartBadge();
 })();
