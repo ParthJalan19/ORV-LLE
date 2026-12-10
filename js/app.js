@@ -56,7 +56,7 @@
       <div class="product-card" data-id="${p.id}" data-category="${p.category}">
         <div class="card-image-box" onclick="openProductModal('${p.id}')">
           <span class="card-badge">${p.badge}</span>
-          <img src="${p.image}" alt="${p.name}" class="card-bottle-img">
+          <img src="${p.image}" alt="${p.name}" class="card-bottle-img" loading="lazy" decoding="async">
           <button class="quick-view-btn"><i class="fa-solid fa-eye"></i> Inspect Flacon</button>
         </div>
         <div class="card-details">
@@ -478,23 +478,21 @@
     ambienceBtn.addEventListener('click', toggleAmbience);
   }
 
-  // 7. HEADER SCROLL SHADOW
+  // 7. HEADER SCROLL SHADOW (throttled via class/state flag)
   const mainHeader = document.getElementById('mainHeader');
+  let headerScrolled = false;
   window.addEventListener('scroll', () => {
-    if (mainHeader) {
-      if (window.scrollY > 40) {
-        mainHeader.style.padding = '4px 0';
-        mainHeader.style.boxShadow = '0 10px 30px rgba(0, 0, 0, 0.7)';
-      } else {
-        mainHeader.style.padding = '0';
-        mainHeader.style.boxShadow = 'none';
-      }
+    if (!mainHeader) return;
+    const isScrolled = window.scrollY > 40;
+    if (isScrolled !== headerScrolled) {
+      headerScrolled = isScrolled;
+      mainHeader.style.padding = isScrolled ? '4px 0' : '0';
+      mainHeader.style.boxShadow = isScrolled ? '0 10px 30px rgba(0, 0, 0, 0.7)' : 'none';
     }
   }, { passive: true });
 
-  // 8. PINNED HORIZONTAL SCROLL ANIMATION FOR THE FLACON ANTHOLOGY
+  // 8. PINNED HORIZONTAL SCROLL ANIMATION FOR THE FLACON ANTHOLOGY (DEMAND-DRIVEN rAF)
   const pinnedSection = document.querySelector('.anthology-pinned-section');
-  const stickyViewport = document.querySelector('.anthology-sticky-viewport');
   const anthologyPrevBtn = document.getElementById('anthologyPrevBtn');
   const anthologyNextBtn = document.getElementById('anthologyNextBtn');
   const progressBar = document.getElementById('anthologyScrollProgressBar');
@@ -504,29 +502,58 @@
   let isDesktopPinned = window.innerWidth > 992;
   let targetHorizontalX = 0;
   let actualHorizontalX = 0;
+  let cachedMaxScroll = 0;
+  let cachedScrollableDist = 0;
+  let anthologyRafId = null;
 
   window.updatePinnedAnthologyHeight = function () {
     if (!pinnedSection || !productsGrid) return;
     isDesktopPinned = window.innerWidth > 992;
     if (!isDesktopPinned) {
       pinnedSection.style.minHeight = 'auto';
+      cachedMaxScroll = 0;
+      cachedScrollableDist = 0;
       return;
     }
-    const maxScroll = Math.max(0, productsGrid.scrollWidth - productsGrid.clientWidth);
-    const verticalTravel = Math.max(1600, Math.round(maxScroll * 0.75));
+    cachedMaxScroll = Math.max(0, productsGrid.scrollWidth - productsGrid.clientWidth);
+    const verticalTravel = Math.max(1500, Math.round(cachedMaxScroll * 0.72));
     pinnedSection.style.minHeight = `calc(100vh + ${verticalTravel}px)`;
+    cachedScrollableDist = Math.max(1, pinnedSection.offsetHeight - window.innerHeight);
   };
+
+  function startAnthologyRaf() {
+    if (anthologyRafId !== null) return;
+    anthologyRafId = requestAnimationFrame(stepAnthologyScroll);
+  }
+
+  function stepAnthologyScroll() {
+    anthologyRafId = null;
+    if (!isDesktopPinned || !productsGrid) return;
+    const diff = targetHorizontalX - actualHorizontalX;
+    if (Math.abs(diff) > 0.5) {
+      actualHorizontalX += diff * 0.22;
+      productsGrid.scrollLeft = actualHorizontalX;
+      anthologyRafId = requestAnimationFrame(stepAnthologyScroll);
+    } else if (actualHorizontalX !== targetHorizontalX) {
+      actualHorizontalX = targetHorizontalX;
+      productsGrid.scrollLeft = actualHorizontalX;
+    }
+  }
 
   function updateAnthologyScroll() {
     if (!pinnedSection || !productsGrid || !isDesktopPinned) return;
     const rect = pinnedSection.getBoundingClientRect();
+    // Skip work completely when Anthology section is well outside viewport
+    if (rect.bottom < -120 || rect.top > window.innerHeight + 120) return;
+
     const headerOffset = 80;
-    const scrollableDistance = pinnedSection.offsetHeight - window.innerHeight;
+    const scrollableDistance = cachedScrollableDist || (pinnedSection.offsetHeight - window.innerHeight);
     if (scrollableDistance <= 0) return;
     const scrolledPx = headerOffset - rect.top;
     const progress = Math.min(Math.max(scrolledPx / scrollableDistance, 0), 1);
-    const maxScroll = Math.max(0, productsGrid.scrollWidth - productsGrid.clientWidth);
+    const maxScroll = cachedMaxScroll || Math.max(0, productsGrid.scrollWidth - productsGrid.clientWidth);
     targetHorizontalX = progress * maxScroll;
+    startAnthologyRaf();
 
     if (progressBar) progressBar.style.width = `${Math.max(5, progress * 100)}%`;
     const cardCount = productsGrid.children.length || 20;
@@ -536,21 +563,6 @@
       indexBadge.textContent = String(activeIdx).padStart(2, '0');
     }
   }
-
-  function renderAnthologyLoop() {
-    if (isDesktopPinned && productsGrid) {
-      const diff = targetHorizontalX - actualHorizontalX;
-      if (Math.abs(diff) > 0.4) {
-        actualHorizontalX += diff * 0.16;
-        productsGrid.scrollLeft = actualHorizontalX;
-      } else if (actualHorizontalX !== targetHorizontalX) {
-        actualHorizontalX = targetHorizontalX;
-        productsGrid.scrollLeft = actualHorizontalX;
-      }
-    }
-    requestAnimationFrame(renderAnthologyLoop);
-  }
-  requestAnimationFrame(renderAnthologyLoop);
 
   window.addEventListener('scroll', updateAnthologyScroll, { passive: true });
   window.addEventListener('resize', () => {
@@ -614,15 +626,40 @@
     });
   }
 
-  // 10. AUTOPLAY VIDEOS RECOVERY
+  // 10. SMART VIEWPORT-AWARE VIDEO & MARQUEE PLAYBACK (ELIMINATES OFFSCREEN CPU/GPU LAG)
   const heroRotatingVideo = document.getElementById('heroRotatingVideo');
   const sprayAutoplayVideo = document.getElementById('sprayAutoplayVideo');
-  [heroRotatingVideo, sprayAutoplayVideo].forEach(video => {
-    if (video) {
-      video.muted = true;
-      video.play().catch(() => {});
-    }
-  });
+  const testimonialsTrack = document.getElementById('testimonialsTrack');
+
+  if ('IntersectionObserver' in window) {
+    const mediaObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        const el = entry.target;
+        if (el.tagName === 'VIDEO') {
+          if (entry.isIntersecting) {
+            el.muted = true;
+            el.play().catch(() => {});
+          } else {
+            el.pause();
+          }
+        } else if (el === testimonialsTrack) {
+          el.classList.toggle('is-paused', !entry.isIntersecting);
+        }
+      });
+    }, { threshold: 0.05 });
+
+    [heroRotatingVideo, sprayAutoplayVideo].forEach(v => {
+      if (v) mediaObserver.observe(v);
+    });
+    if (testimonialsTrack) mediaObserver.observe(testimonialsTrack);
+  } else {
+    [heroRotatingVideo, sprayAutoplayVideo].forEach(video => {
+      if (video) {
+        video.muted = true;
+        video.play().catch(() => {});
+      }
+    });
+  }
 
   // 11. DYNAMIC OCCASION COUNTS SYNC
   document.querySelectorAll('[data-family-count]').forEach(el => {
@@ -695,13 +732,18 @@
     revealEls.forEach(el => el.classList.add('is-visible'));
   }
 
-  // 15. TOP SCROLL PROGRESS BAR & LENIS SMOOTH SCROLL
+  // 15. TOP SCROLL PROGRESS BAR & OPTIMIZED LENIS SMOOTH SCROLL
   const scrollProgressBar = document.getElementById('scrollProgressBar');
+  let scrollProgressRaf = false;
   function updateScrollProgressBar() {
-    if (!scrollProgressBar) return;
-    const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-    const pct = Math.min(100, Math.max(0, (window.scrollY / maxScroll) * 100));
-    scrollProgressBar.style.width = `${pct}%`;
+    if (!scrollProgressBar || scrollProgressRaf) return;
+    scrollProgressRaf = true;
+    requestAnimationFrame(() => {
+      scrollProgressRaf = false;
+      const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      const pct = Math.min(100, Math.max(0, (window.scrollY / maxScroll) * 100));
+      scrollProgressBar.style.width = `${pct}%`;
+    });
   }
   window.addEventListener('scroll', updateScrollProgressBar, { passive: true });
   updateScrollProgressBar();
@@ -712,10 +754,10 @@
     if (typeof window.Lenis !== 'function') return;
 
     lenisInstance = new window.Lenis({
-      duration: 1.15,
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      lerp: 0.11,
+      wheelMultiplier: 0.95,
       smoothWheel: true,
-      touchMultiplier: 1.4
+      syncTouch: false
     });
 
     lenisInstance.on('scroll', () => {
@@ -737,7 +779,7 @@
         const target = document.querySelector(href);
         if (target && lenisInstance) {
           e.preventDefault();
-          lenisInstance.scrollTo(target, { offset: -76 });
+          lenisInstance.scrollTo(target, { offset: -76, duration: 1.0 });
         }
       });
     });

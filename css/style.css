@@ -53,11 +53,19 @@
 }
 
 html {
-  scroll-behavior: smooth;
+  scroll-behavior: auto;
   font-size: 16px;
   background-color: var(--bg-primary);
   color: var(--text-primary);
   overflow-x: clip;
+}
+
+html.lenis, html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
 }
 
 body {
@@ -689,7 +697,7 @@ ul {
   height: 100%;
   object-fit: cover;
   object-position: 72% center;
-  filter: contrast(1.06) brightness(0.96);
+  transform: translateZ(0);
 }
 
 .hero-cinematic-overlay {
@@ -1108,7 +1116,7 @@ ul {
   height: 100%;
   object-fit: cover;
   object-position: 72% 38%;
-  filter: contrast(1.08) brightness(0.95);
+  transform: translateZ(0);
 }
 
 .spray-cinematic-overlay {
@@ -1282,8 +1290,7 @@ ul {
   width: auto;
   max-width: 90%;
   object-fit: contain;
-  filter: drop-shadow(0 15px 25px rgba(0, 0, 0, 0.95)) drop-shadow(0 0 15px rgba(212, 175, 55, 0.18));
-  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .occasion-card:hover .occ-img-wrap img {
@@ -1583,8 +1590,7 @@ ul {
   height: 145px;
   width: auto;
   object-fit: contain;
-  transition: transform 0.45s ease;
-  filter: drop-shadow(0 12px 25px rgba(0, 0, 0, 0.95)) drop-shadow(0 0 14px rgba(212, 175, 55, 0.18));
+  transition: transform 0.35s ease;
 }
 
 .anthology-scroll-track .product-card:hover .card-bottle-img {
@@ -1877,8 +1883,8 @@ ul {
   inset: 0;
   background-size: cover;
   background-position: center;
-  opacity: 0.25;
-  filter: blur(2px);
+  opacity: 0.12;
+  filter: blur(4px);
 }
 
 .trio-container {
@@ -5966,5 +5972,241 @@ ul {
 
   .footer-bottom {
     padding: 18px 0;
+  }
+}
+
+/* ==========================================================================
+   24. HERO COUTURE EDITORIAL OVERLAY & DESKTOP 60FPS PERFORMANCE TUNING
+   ========================================================================== */
+
+/* GPU-friendly scrolling (remove heavy nested backdrop-filters on scroll cards) */
+.main-header {
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.hero-proof-strip,
+.bundle-builder-card,
+.recipe-card,
+.concierge-form-wrap,
+.disp-pill,
+.dispersion-stage,
+.occ-badge,
+.card-badge,
+.carousel-nav-btn {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+.hero-proof-strip {
+  background: rgba(8, 7, 5, 0.88);
+}
+
+.bundle-builder-card {
+  background: rgba(16, 13, 10, 0.96);
+}
+
+.testimonials-marquee-track.is-paused {
+  animation-play-state: paused !important;
+}
+
+/* Couture Hero Editorial Overlay */
+.hero-cinematic-section {
+  min-height: calc(100vh - 122px);
+}
+
+.hero-editorial-container {
+  padding: 36px clamp(24px, 4vw, 60px) 92px;
+}
+
+.hero-editorial-content {
+  max-width: 650px;
+}
+
+.hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--font-sans);
+  font-size: 0.70rem;
+  font-weight: 600;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--gold-primary);
+  margin-bottom: 18px;
+}
+
+.hero-eyebrow .eyebrow-line {
+  width: 34px;
+  height: 1px;
+  background: var(--gold-gradient);
+  display: inline-block;
+}
+
+.hero-heroic-title {
+  margin-bottom: 16px;
+}
+
+.hero-title-top {
+  display: block;
+  font-family: var(--font-serif-title);
+  font-size: clamp(2.1rem, 4.2vw, 3.6rem);
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  line-height: 1.1;
+  color: #fcfbf8;
+}
+
+.heroic-serif-highlight {
+  font-family: var(--font-serif-accent);
+  font-style: italic;
+  font-weight: 500;
+  font-size: clamp(2.9rem, 5.8vw, 5.1rem);
+  line-height: 1.02;
+  letter-spacing: 0.02em;
+  margin-top: 4px;
+}
+
+.hero-heroic-sub {
+  font-family: var(--font-serif-accent);
+  font-size: clamp(1.25rem, 2vw, 1.65rem);
+  font-style: italic;
+  font-weight: 400;
+  color: var(--gold-light);
+  letter-spacing: 0.02em;
+  margin-bottom: 14px;
+}
+
+.hero-editorial-desc {
+  font-family: var(--font-sans);
+  font-size: 0.92rem;
+  font-weight: 300;
+  color: rgba(235, 229, 218, 0.82);
+  line-height: 1.7;
+  max-width: 520px;
+  margin-bottom: 24px;
+  animation-delay: 0.18s;
+}
+
+.hero-editorial-desc strong {
+  color: #fff;
+  font-weight: 600;
+}
+
+.hero-notes-ribbon {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 30px;
+  animation-delay: 0.22s;
+}
+
+.hero-note-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 14px;
+  background: rgba(16, 13, 10, 0.82);
+  border: 1px solid rgba(212, 175, 55, 0.28);
+  border-radius: 2px;
+}
+
+.hn-tier {
+  font-family: var(--font-sans);
+  font-size: 0.58rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  color: var(--gold-primary);
+}
+
+.hn-val {
+  font-family: var(--font-serif-accent);
+  font-size: 0.95rem;
+  font-style: italic;
+  color: #fcfbf8;
+}
+
+.btn-heroic-discover {
+  background: var(--gold-gradient);
+  color: #080705;
+  border: 1px solid var(--gold-light);
+  padding: 14px 26px;
+  font-size: 0.74rem;
+  letter-spacing: 0.16em;
+  font-weight: 700;
+  gap: 10px;
+  box-shadow: 0 8px 26px rgba(212, 175, 55, 0.32);
+}
+
+.btn-heroic-secondary {
+  padding: 14px 22px;
+  font-size: 0.74rem;
+  letter-spacing: 0.15em;
+}
+
+.btn-heroic-discover:hover {
+  background: var(--gold-gradient-hover);
+  color: #080705;
+  box-shadow: 0 12px 34px rgba(212, 175, 55, 0.48);
+}
+
+.hero-micro-guarantee {
+  margin-top: 22px;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-size: 0.72rem;
+  letter-spacing: 0.10em;
+  color: rgba(255, 255, 255, 0.62);
+  animation-delay: 0.34s;
+}
+
+.hero-micro-guarantee i {
+  color: var(--gold-primary);
+  margin-right: 4px;
+}
+
+.hero-micro-guarantee .dot {
+  color: var(--gold-primary);
+  opacity: 0.5;
+}
+
+@media (max-width: 768px) {
+  .hero-editorial-container {
+    padding: 36px 16px 32px;
+  }
+  .hero-eyebrow {
+    font-size: 0.60rem;
+    letter-spacing: 0.20em;
+    margin-bottom: 14px;
+  }
+  .hero-eyebrow .eyebrow-line {
+    width: 22px;
+  }
+  .hero-title-top {
+    font-size: 1.8rem;
+    letter-spacing: 0.10em;
+  }
+  .heroic-serif-highlight {
+    font-size: 2.5rem;
+  }
+  .hero-editorial-desc {
+    font-size: 0.84rem;
+    margin-bottom: 18px;
+  }
+  .hero-notes-ribbon {
+    gap: 8px;
+    margin-bottom: 22px;
+  }
+  .hero-note-pill {
+    padding: 5px 10px;
+  }
+  .hn-val {
+    font-size: 0.85rem;
+  }
+  .hero-micro-guarantee {
+    font-size: 0.66rem;
+    gap: 6px;
   }
 }
