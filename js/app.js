@@ -31,12 +31,12 @@
   window.showToast = function (message) {
     const toast = document.getElementById('luxuryToast');
     if (!toast) return;
-    toast.innerHTML = `<i class="fa-solid fa-sparkles" style="color:var(--gold-primary); margin-right:8px;"></i>${message}`;
+    toast.textContent = message;
     toast.classList.add('show');
     clearTimeout(toastTimer);
     toastTimer = setTimeout(() => {
       toast.classList.remove('show');
-    }, 3800);
+    }, 3400);
   };
 
   // Active modal product state
@@ -242,20 +242,20 @@
       if (slotEl) slotEl.classList.toggle('free-slot', isFree);
       if (badgeEl) {
         badgeEl.classList.toggle('free-badge', isFree);
-        badgeEl.innerHTML = isFree
-          ? `<i class="fa-solid fa-gift"></i> FLACON ${slotNum} (COMPLIMENTARY)`
-          : `FLACON ${slotNum} (PURCHASED)`;
+        badgeEl.textContent = isFree
+          ? `FLACON ${slotNum} · COMPLIMENTARY`
+          : `FLACON ${slotNum}`;
       }
       if (imgEl) imgEl.src = p.image;
       if (titleEl) titleEl.textContent = p.name;
       if (priceEl) {
         priceEl.classList.toggle('free-strikethrough', isFree);
         priceEl.innerHTML = isFree
-          ? `<del>${window.formatPrice(p.price)}</del> <strong>FREE (${window.formatPrice(0)})</strong>`
+          ? `<del>${window.formatPrice(p.price)}</del> <strong>Complimentary</strong>`
           : window.formatPrice(p.price);
       }
       if (btnEl) {
-        btnEl.textContent = isFree ? 'Change Free Scent' : 'Change Scent';
+        btnEl.textContent = 'Change Scent';
       }
     });
 
@@ -268,7 +268,7 @@
     const saveEl = document.getElementById('bundleSaveTag') || document.querySelector('.save-tag');
     if (origEl) origEl.textContent = window.formatPrice(originalTotal);
     if (discEl) discEl.textContent = window.formatPrice(discountedTotal);
-    if (saveEl) saveEl.textContent = `YOU SAVE ${window.formatPrice(savings)}`;
+    if (saveEl) saveEl.textContent = `Complimentary value ${window.formatPrice(savings)}`;
   };
 
   // Slot Picker Modal
@@ -672,21 +672,21 @@
 
   const SPRAY_STAGES = [
     {
-      label: 'STAGE 01 • TOP NOTES (0–30 SEC)',
-      notes: 'Persian Saffron • Calabrian Bergamot • Nutmeg',
-      metric: '<i class="fa-solid fa-wind"></i> Crisp Flash Opening',
+      label: 'OPENING NOTES (0–30 MIN)',
+      notes: 'Saffron · Calabrian Bergamot · Nutmeg',
+      metric: 'Crisp First Impression',
       videoRatio: 0.08
     },
     {
-      label: 'STAGE 02 • HEART RESINS (0–4 HRS)',
-      notes: 'Aged Cambodian Oud • Damask Rose • Labdanum',
-      metric: '<i class="fa-solid fa-bullseye"></i> 4-Foot Magnetic Halo',
+      label: 'HEART NOTES (1–6 HRS)',
+      notes: 'Cambodian Oud · Damask Rose · Labdanum',
+      metric: 'Balanced Sillage',
       videoRatio: 0.45
     },
     {
-      label: 'STAGE 03 • BASE DRYDOWN (18+ HRS)',
-      notes: 'Fossilized Amber • Smoked Cedar • Velvet Musk',
-      metric: '<i class="fa-solid fa-clock"></i> Second-Skin Intimacy',
+      label: 'BASE DRYDOWN (6–18 HRS)',
+      notes: 'Warm Amber · Smoked Cedar · Musk',
+      metric: 'Close Skin Finish',
       videoRatio: 0.78
     }
   ];
@@ -769,7 +769,7 @@
   document.querySelectorAll('[data-family-count]').forEach(el => {
     const fam = el.dataset.familyCount;
     const count = PRODUCTS.filter(p => p.category === fam).length;
-    el.textContent = `${count} Formulation${count === 1 ? '' : 's'}`;
+    el.textContent = `${count} Fragrance${count === 1 ? '' : 's'}`;
   });
 
   // 12. DISCOVERY COFFRET & LAYERING PAIRINGS

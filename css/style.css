@@ -6382,3 +6382,165 @@ ul {
     width: 100%;
   }
 }
+
+/* ==========================================================================
+   26. MODERN LUXURY MAISON DESIGN SYSTEM (QUIET LUXURY — ZERO AI GLOWS)
+   ========================================================================== */
+:root {
+  --bg-primary: #0a0908;
+  --bg-secondary: #100f0d;
+  --bg-tertiary: #161412;
+  --bg-card: #12110f;
+  --gold-primary: #c6a769;
+  --gold-light: #e5d2a4;
+  --gold-warm: #a88d56;
+  --gold-gradient: linear-gradient(135deg, #e5d2a4 0%, #c6a769 100%);
+  --gold-gradient-hover: linear-gradient(135deg, #f5ead0 0%, #d4b87c 100%);
+  --border-gold-subtle: rgba(255, 255, 255, 0.09);
+  --border-gold-medium: rgba(198, 167, 105, 0.34);
+  --shadow-luxury: 0 18px 44px rgba(0, 0, 0, 0.48);
+  --shadow-card: 0 8px 24px rgba(0, 0, 0, 0.32);
+}
+
+/* Remove harsh glowing halos & oversized rounded pills for crisp architectural luxury */
+.btn,
+.btn-heroic-discover,
+.btn-heroic-secondary,
+.occasion-card,
+.product-card,
+.bundle-builder-card,
+.bundle-slot,
+.quiz-box,
+.quiz-card,
+.note-card,
+.coffret-card,
+.layering-card,
+.recipe-card,
+.concierge-box,
+.concierge-form-wrap,
+.all-perfumes-banner,
+.test-card {
+  border-radius: 2px !important;
+}
+
+.btn-luxury-gold,
+.btn-heroic-discover {
+  background: #f3efe6;
+  color: #0a0908;
+  border: 1px solid #f3efe6;
+  box-shadow: none !important;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+}
+
+.btn-luxury-gold:hover,
+.btn-heroic-discover:hover {
+  background: var(--gold-light);
+  border-color: var(--gold-light);
+  color: #0a0908;
+  box-shadow: none !important;
+  transform: translateY(-1px);
+}
+
+.btn-luxury-outline,
+.btn-heroic-secondary {
+  background: transparent;
+  color: #f3efe6;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  box-shadow: none !important;
+}
+
+.btn-luxury-outline:hover,
+.btn-heroic-secondary:hover {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: var(--gold-light);
+  color: #fff;
+  transform: translateY(-1px);
+}
+
+/* Understated champagne accents instead of neon-green promo badges */
+.trio-badge,
+.coffret-tag,
+.result-badge,
+.recipe-tag,
+.filter-tab,
+.badge-gold {
+  border-radius: 2px !important;
+  box-shadow: none !important;
+}
+
+.save-tag,
+.coffret-voucher-ribbon {
+  background: rgba(198, 167, 105, 0.10) !important;
+  border: 1px solid rgba(198, 167, 105, 0.32) !important;
+  color: var(--gold-light) !important;
+}
+
+.free-strikethrough strong {
+  color: var(--gold-light) !important;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+}
+
+/* Crisp Hairline Cards (no glowing box shadows on hover) */
+.occasion-card:hover,
+.anthology-scroll-track .product-card:hover,
+.recipe-card:hover,
+.note-card:hover,
+.testimonials-marquee-track .test-card:hover {
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55) !important;
+  border-color: rgba(198, 167, 105, 0.45) !important;
+}
+
+.brand-crest-wrap,
+.brand-crest-mini,
+.note-img-orb {
+  box-shadow: none !important;
+  border-color: rgba(198, 167, 105, 0.45);
+}
+
+/* Clean Editorial Notes Ribbon in Hero (minimal hairline dividers) */
+.hero-notes-ribbon {
+  gap: 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  padding: 12px 0;
+  margin-bottom: 28px;
+}
+
+.hero-note-pill {
+  background: transparent;
+  border: none;
+  border-right: 1px solid rgba(255, 255, 255, 0.12);
+  padding: 2px 18px 2px 0;
+  margin-right: 18px;
+}
+
+.hero-note-pill:last-child {
+  border-right: none;
+  margin-right: 0;
+  padding-right: 0;
+}
+
+/* Clean Minimalist Scroll Progress Bar */
+.scroll-progress-bar {
+  box-shadow: none;
+  background: var(--gold-primary);
+}
+
+/* Clean Minimalist Testimonials Cards */
+.testimonials-marquee-track .test-card {
+  background: #11100e;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: none;
+}
+
+.test-rating {
+  color: var(--gold-primary);
+  font-size: 0.72rem;
+  opacity: 0.85;
+}
+
+.author-avatar {
+  display: none;
+}
