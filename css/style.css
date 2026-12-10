@@ -5786,3 +5786,185 @@ ul {
     gap: 8px;
   }
 }
+
+/* ==========================================================================
+   23. STREAMLINED LUXURY SPACING, COMPACT MIST RITUAL & MINIMAL FOOTER
+   ========================================================================== */
+
+/* Compact 3-Stage Scent Evolution Strip (Mist Ritual) */
+.dispersion-compact-strip {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-bottom: 26px;
+}
+
+.disp-pill {
+  background: rgba(14, 11, 8, 0.78);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(212, 175, 55, 0.25);
+  border-left: 2px solid var(--gold-primary);
+  border-radius: 4px;
+  padding: 12px 14px;
+  transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.disp-pill:hover {
+  transform: translateY(-2px);
+  border-color: var(--gold-primary);
+}
+
+.disp-pill strong {
+  display: block;
+  font-family: var(--font-serif-title);
+  font-size: 0.88rem;
+  color: #fff;
+  letter-spacing: 0.06em;
+  margin-top: 2px;
+}
+
+/* Tighter Editorial Section Vertical Rhythm (Eliminate Excess Whitespace) */
+.occasions-section,
+.trio-offer-section,
+.scent-finder-section,
+.notes-section,
+.coffret-section,
+.layering-section,
+.atelier-section,
+.testimonials-section,
+.concierge-section {
+  padding: 72px 0;
+}
+
+.notes-header,
+.quiz-header {
+  margin-bottom: 36px;
+}
+
+.notes-showcase-grid {
+  margin-bottom: 0;
+}
+
+.anthology-banner-container {
+  padding: 44px clamp(20px, 4vw, 60px) 64px;
+}
+
+.trio-subtitle {
+  margin-bottom: 32px;
+}
+
+/* Minimal 3-Column Luxury Footer */
+.footer-compact-grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr;
+  gap: 40px;
+  padding: 44px 24px 36px;
+  align-items: start;
+}
+
+.footer-brand-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 12px;
+}
+
+.footer-brand-row .brand-crest-mini {
+  margin-bottom: 0;
+  flex-shrink: 0;
+}
+
+.footer-brand-row .brand-sub-mini {
+  margin-bottom: 0;
+}
+
+.footer-compact-grid .footer-mission-text {
+  margin-bottom: 16px;
+  max-width: 360px;
+}
+
+.footer-compact-grid .f-col-title {
+  margin-bottom: 14px;
+  font-size: 0.92rem;
+}
+
+.footer-compact-grid .salon-contact {
+  margin-top: 0;
+}
+
+@media (max-width: 900px) {
+  .footer-compact-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 28px;
+  }
+  .footer-compact-grid .brand-col-refined {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 768px) {
+  .occasions-section,
+  .trio-offer-section,
+  .scent-finder-section,
+  .notes-section,
+  .coffret-section,
+  .layering-section,
+  .atelier-section,
+  .testimonials-section,
+  .concierge-section {
+    padding: 52px 0;
+  }
+
+  .spray-cinematic-section {
+    padding: 52px 0;
+  }
+
+  .dispersion-compact-strip {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-bottom: 20px;
+  }
+
+  .disp-pill {
+    padding: 10px 8px;
+    text-align: center;
+    border-left: 1px solid rgba(212, 175, 55, 0.25);
+    border-top: 2px solid var(--gold-primary);
+  }
+
+  .disp-pill .stage-time {
+    font-size: 0.56rem;
+    letter-spacing: 0.12em;
+  }
+
+  .disp-pill strong {
+    font-size: 0.74rem;
+  }
+
+  .footer-compact-grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    padding: 34px 16px 26px;
+    text-align: center;
+  }
+
+  .footer-compact-grid .brand-col-refined {
+    padding-bottom: 20px !important;
+    margin-bottom: 0 !important;
+  }
+
+  .footer-brand-row {
+    justify-content: center;
+    text-align: left;
+  }
+
+  .footer-compact-grid .f-col-title::after {
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  .footer-bottom {
+    padding: 18px 0;
+  }
+}
