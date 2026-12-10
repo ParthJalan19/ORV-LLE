@@ -661,6 +661,110 @@
     });
   }
 
+  // 10B. DYNAMIC MIST RITUAL INTERACTIVE STAGES & VIDEO SYNC
+  const sprayStageTabs = document.querySelectorAll('#sprayStageTabs .disp-pill');
+  const sprayReadout = document.getElementById('sprayStageReadout');
+  const sprayReadoutLabel = document.getElementById('sprayReadoutLabel');
+  const sprayReadoutNotes = document.getElementById('sprayReadoutNotes');
+  const sprayReadoutMetric = document.getElementById('sprayReadoutMetric');
+  const triggerMistBtn = document.getElementById('triggerMistBtn');
+  const sprayMistFlash = document.getElementById('sprayMistFlash');
+
+  const SPRAY_STAGES = [
+    {
+      label: 'STAGE 01 • TOP NOTES (0–30 SEC)',
+      notes: 'Persian Saffron • Calabrian Bergamot • Nutmeg',
+      metric: '<i class="fa-solid fa-wind"></i> Crisp Flash Opening',
+      videoRatio: 0.08
+    },
+    {
+      label: 'STAGE 02 • HEART RESINS (0–4 HRS)',
+      notes: 'Aged Cambodian Oud • Damask Rose • Labdanum',
+      metric: '<i class="fa-solid fa-bullseye"></i> 4-Foot Magnetic Halo',
+      videoRatio: 0.45
+    },
+    {
+      label: 'STAGE 03 • BASE DRYDOWN (18+ HRS)',
+      notes: 'Fossilized Amber • Smoked Cedar • Velvet Musk',
+      metric: '<i class="fa-solid fa-clock"></i> Second-Skin Intimacy',
+      videoRatio: 0.78
+    }
+  ];
+
+  let activeSprayStage = 0;
+  let sprayManualLockUntil = 0;
+
+  function setSprayStage(stageIdx, fromUser = false) {
+    if (stageIdx < 0 || stageIdx >= SPRAY_STAGES.length) return;
+    const changed = stageIdx !== activeSprayStage;
+    activeSprayStage = stageIdx;
+
+    sprayStageTabs.forEach((tab, idx) => {
+      const isActive = idx === stageIdx;
+      tab.classList.toggle('active', isActive);
+      tab.setAttribute('aria-selected', isActive ? 'true' : 'false');
+    });
+
+    if (changed && sprayReadout) {
+      const data = SPRAY_STAGES[stageIdx];
+      sprayReadout.classList.add('is-switching');
+      setTimeout(() => {
+        if (sprayReadoutLabel) sprayReadoutLabel.textContent = data.label;
+        if (sprayReadoutNotes) sprayReadoutNotes.textContent = data.notes;
+        if (sprayReadoutMetric) sprayReadoutMetric.innerHTML = data.metric;
+        sprayReadout.classList.remove('is-switching');
+      }, 150);
+    }
+
+    if (fromUser) {
+      sprayManualLockUntil = Date.now() + 4500;
+      if (sprayAutoplayVideo && isFinite(sprayAutoplayVideo.duration) && sprayAutoplayVideo.duration > 0) {
+        sprayAutoplayVideo.currentTime = sprayAutoplayVideo.duration * SPRAY_STAGES[stageIdx].videoRatio;
+        sprayAutoplayVideo.play().catch(() => {});
+      }
+    }
+  }
+
+  sprayStageTabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      const idx = parseInt(tab.dataset.stage, 10);
+      setSprayStage(idx, true);
+    });
+  });
+
+  if (sprayAutoplayVideo) {
+    sprayAutoplayVideo.addEventListener('timeupdate', () => {
+      if (Date.now() < sprayManualLockUntil) return;
+      if (!isFinite(sprayAutoplayVideo.duration) || sprayAutoplayVideo.duration <= 0) return;
+      const ratio = sprayAutoplayVideo.currentTime / sprayAutoplayVideo.duration;
+      const stageIdx = ratio < 0.33 ? 0 : ratio < 0.67 ? 1 : 2;
+      if (stageIdx !== activeSprayStage) {
+        setSprayStage(stageIdx, false);
+      }
+      // Smoothly update active pill progress bar
+      const activePillFill = sprayStageTabs[stageIdx]?.querySelector('.disp-progress-fill');
+      if (activePillFill) {
+        const segStart = stageIdx * 0.333;
+        const segPct = Math.min(100, Math.max(8, ((ratio - segStart) / 0.333) * 100));
+        activePillFill.style.width = `${segPct}%`;
+      }
+    });
+  }
+
+  if (triggerMistBtn) {
+    triggerMistBtn.addEventListener('click', () => {
+      setSprayStage(0, true);
+      if (sprayAutoplayVideo) {
+        sprayAutoplayVideo.currentTime = 0;
+        sprayAutoplayVideo.play().catch(() => {});
+      }
+      if (sprayMistFlash) {
+        sprayMistFlash.classList.add('burst');
+        setTimeout(() => sprayMistFlash.classList.remove('burst'), 520);
+      }
+    });
+  }
+
   // 11. DYNAMIC OCCASION COUNTS SYNC
   document.querySelectorAll('[data-family-count]').forEach(el => {
     const fam = el.dataset.familyCount;

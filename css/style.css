@@ -6210,3 +6210,175 @@ ul {
     gap: 6px;
   }
 }
+
+/* ==========================================================================
+   25. DYNAMIC MIST RITUAL INTERACTIVE STAGES & MIST PULSE
+   ========================================================================== */
+.spray-live-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-bottom: 6px;
+}
+
+.spray-live-eyebrow .section-subtitle {
+  margin-bottom: 0;
+}
+
+.spray-live-dot {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.60rem;
+  letter-spacing: 0.2em;
+  color: var(--gold-light);
+  padding: 3px 10px;
+  border: 1px solid rgba(212, 175, 55, 0.28);
+  border-radius: 20px;
+  background: rgba(212, 175, 55, 0.08);
+}
+
+.spray-live-dot i {
+  font-size: 0.42rem;
+  color: #55e69e;
+  animation: liveDotPulse 1.8s ease-in-out infinite;
+}
+
+@keyframes liveDotPulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.35; transform: scale(0.75); }
+}
+
+.spray-mist-flash {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 74% 34%, rgba(246, 228, 168, 0.42) 0%, rgba(212, 175, 55, 0.14) 24%, transparent 56%);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 2;
+  transition: opacity 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.spray-mist-flash.burst {
+  opacity: 1;
+}
+
+.disp-pill {
+  position: relative;
+  text-align: left;
+  cursor: pointer;
+  overflow: hidden;
+  padding-bottom: 14px;
+  background: rgba(14, 11, 8, 0.82);
+  border: 1px solid rgba(212, 175, 55, 0.18);
+  border-left: 2px solid rgba(212, 175, 55, 0.35);
+  transition: border-color 0.3s ease, background 0.3s ease, transform 0.3s ease;
+}
+
+.disp-pill:hover {
+  border-color: rgba(212, 175, 55, 0.55);
+  background: rgba(24, 19, 13, 0.92);
+}
+
+.disp-pill.active {
+  background: rgba(28, 22, 14, 0.95);
+  border-color: var(--gold-primary);
+  border-left-color: var(--gold-light);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5), 0 0 18px rgba(212, 175, 55, 0.14);
+}
+
+.disp-pill.active .stage-time {
+  color: var(--gold-light);
+}
+
+.disp-progress {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.disp-progress-fill {
+  display: block;
+  height: 100%;
+  width: 0%;
+  background: var(--gold-gradient);
+  transition: width 0.25s linear;
+}
+
+.disp-pill.active .disp-progress-fill {
+  width: 100%;
+}
+
+.spray-stage-readout {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  background: rgba(14, 11, 8, 0.88);
+  border: 1px solid rgba(212, 175, 55, 0.24);
+  border-radius: 4px;
+  padding: 13px 16px;
+  margin-bottom: 24px;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.spray-stage-readout.is-switching {
+  opacity: 0.35;
+  transform: translateY(3px);
+}
+
+.readout-notes {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.readout-label {
+  font-size: 0.58rem;
+  letter-spacing: 0.22em;
+  color: var(--gold-primary);
+  font-weight: 700;
+}
+
+.readout-val {
+  font-family: var(--font-serif-accent);
+  font-size: 1.02rem;
+  font-style: italic;
+  color: #fcfbf8;
+}
+
+.readout-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gold-light);
+  padding: 5px 12px;
+  background: rgba(212, 175, 55, 0.10);
+  border: 1px solid rgba(212, 175, 55, 0.3);
+  border-radius: 2px;
+  white-space: nowrap;
+}
+
+@media (max-width: 768px) {
+  .spray-stage-readout {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 12px 14px;
+  }
+  .spray-action-buttons {
+    flex-direction: column;
+    width: 100%;
+  }
+  .spray-action-buttons .btn {
+    width: 100%;
+  }
+}

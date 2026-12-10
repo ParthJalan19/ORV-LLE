@@ -316,19 +316,23 @@
     </section>
 
     <!-- =======================================================================
-         4. THE ATOMIZER MIST RITUAL: FULL-BLEED AUTOSPRAY CINEMATIC (MINIMAL)
+         4. THE ATOMIZER MIST RITUAL: INTERACTIVE DYNAMIC AUTOSPRAY CINEMATIC
          ======================================================================= -->
     <section id="sprayExperience" class="spray-cinematic-section">
       <div class="spray-cinematic-bg">
         <video id="sprayAutoplayVideo" class="spray-cinematic-video" autoplay loop muted playsinline preload="auto">
           <source src="assets/video/spray.mp4" type="video/mp4">
         </video>
+        <div class="spray-mist-flash" id="sprayMistFlash" aria-hidden="true"></div>
         <div class="spray-cinematic-overlay"></div>
       </div>
 
       <div class="container spray-editorial-container">
         <div class="spray-editorial-content reveal reveal-left">
-          <span class="section-subtitle">THE MIST RITUAL</span>
+          <div class="spray-live-eyebrow">
+            <span class="section-subtitle">THE MIST RITUAL</span>
+            <span class="spray-live-dot" id="sprayLiveStatus"><i class="fa-solid fa-circle"></i> LIVE DISPERSION</span>
+          </div>
           <h2 class="spray-cinematic-title">
             THE MICRO-AEROSOL<br>
             <span class="gold-gradient-text italic-serif">Atomizer Cloud</span>
@@ -338,24 +342,41 @@
             Precision golden nozzle engineered to disperse a weightless, ultra-fine fragrant cloud.
           </p>
 
-          <!-- Compact 3-Stage Scent Evolution Strip -->
-          <div class="dispersion-compact-strip">
-            <div class="disp-pill">
+          <!-- Dynamic Interactive 3-Stage Scent Evolution Tabs -->
+          <div class="dispersion-compact-strip" id="sprayStageTabs" role="tablist" aria-label="Scent Evolution Stages">
+            <button type="button" class="disp-pill active" data-stage="0" role="tab" aria-selected="true">
               <span class="stage-time">0–30 SEC</span>
               <strong>Top Burst</strong>
-            </div>
-            <div class="disp-pill">
+              <span class="disp-progress"><span class="disp-progress-fill"></span></span>
+            </button>
+            <button type="button" class="disp-pill" data-stage="1" role="tab" aria-selected="false">
               <span class="stage-time">0–4 HRS</span>
               <strong>Heart Trail</strong>
-            </div>
-            <div class="disp-pill">
+              <span class="disp-progress"><span class="disp-progress-fill"></span></span>
+            </button>
+            <button type="button" class="disp-pill" data-stage="2" role="tab" aria-selected="false">
               <span class="stage-time">18+ HRS</span>
               <strong>Skin Drydown</strong>
+              <span class="disp-progress"><span class="disp-progress-fill"></span></span>
+            </button>
+          </div>
+
+          <!-- Dynamic Active Stage Olfactory Readout -->
+          <div class="spray-stage-readout" id="sprayStageReadout" aria-live="polite">
+            <div class="readout-notes">
+              <span class="readout-label" id="sprayReadoutLabel">ACTIVE NOTES</span>
+              <span class="readout-val" id="sprayReadoutNotes">Persian Saffron &bull; Calabrian Bergamot &bull; Nutmeg</span>
+            </div>
+            <div class="readout-metric">
+              <span class="readout-badge" id="sprayReadoutMetric"><i class="fa-solid fa-wind"></i> Crisp Flash Opening</span>
             </div>
           </div>
 
           <div class="spray-action-buttons">
             <a href="#collections" class="btn btn-luxury-gold">Shop Extrait Flacons</a>
+            <button type="button" class="btn btn-luxury-outline" id="triggerMistBtn">
+              <i class="fa-solid fa-spray-can-sparkles"></i> Trigger Mist
+            </button>
           </div>
         </div>
       </div>
