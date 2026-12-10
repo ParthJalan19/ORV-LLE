@@ -626,10 +626,39 @@
     });
   }
 
-  // 10. SMART VIEWPORT-AWARE VIDEO & MARQUEE PLAYBACK (ELIMINATES OFFSCREEN CPU/GPU LAG)
+  // 10. SMART VIEWPORT-AWARE VIDEO & MARQUEE PLAYBACK + CACHE-FAILURE RECOVERY
   const heroRotatingVideo = document.getElementById('heroRotatingVideo');
   const sprayAutoplayVideo = document.getElementById('sprayAutoplayVideo');
   const testimonialsTrack = document.getElementById('testimonialsTrack');
+
+  function attachVideoRecovery(video) {
+    if (!video) return;
+    const retryWithCacheBust = () => {
+      if (video.dataset.retried === '1') return;
+      video.dataset.retried = '1';
+      const source = video.querySelector('source');
+      const rawSrc = (source ? source.getAttribute('src') : video.getAttribute('src')) || '';
+      if (!rawSrc) return;
+      const cleanSrc = rawSrc.split('?')[0];
+      const freshSrc = `${cleanSrc}?cb=${Date.now()}`;
+      if (source) {
+        source.setAttribute('src', freshSrc);
+      } else {
+        video.setAttribute('src', freshSrc);
+      }
+      video.muted = true;
+      video.load();
+      video.play().catch(() => {});
+    };
+
+    video.addEventListener('error', retryWithCacheBust);
+    const sourceEl = video.querySelector('source');
+    if (sourceEl) {
+      sourceEl.addEventListener('error', retryWithCacheBust);
+    }
+  }
+
+  [heroRotatingVideo, sprayAutoplayVideo].forEach(attachVideoRecovery);
 
   if ('IntersectionObserver' in window) {
     const mediaObserver = new IntersectionObserver((entries) => {
@@ -638,8 +667,11 @@
         if (el.tagName === 'VIDEO') {
           if (entry.isIntersecting) {
             el.muted = true;
+            if (el.networkState === HTMLMediaElement.NETWORK_NO_SOURCE) {
+              el.load();
+            }
             el.play().catch(() => {});
-          } else {
+          } else if (!el.paused && el.readyState >= 2) {
             el.pause();
           }
         } else if (el === testimonialsTrack) {
